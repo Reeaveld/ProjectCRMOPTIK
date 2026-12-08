@@ -38,6 +38,7 @@ class CustomerViewModel @Inject constructor(
         viewModelScope.launch {
             // Kirim dulu baris outbox (bila ada) agar tarikan berikutnya sudah memuatnya
             repository.schedulePendingPushIfNeeded()
+            repository.pushPendingCustomers()
             repository.syncCustomers()
         }
     }
@@ -89,6 +90,15 @@ class CustomerViewModel @Inject constructor(
     // --- EDIT PELANGGAN ---
     private val _updateCustomerEvent = Channel<Resource<String>>()
     val updateCustomerEvent = _updateCustomerEvent.receiveAsFlow()
+
+    fun updateCustomerPhone(id: Int, newHp: String) {
+        viewModelScope.launch {
+            _updateCustomerEvent.send(Resource.Loading)
+            repository.updateCustomerPhone(id, newHp).collect { result ->
+                _updateCustomerEvent.send(result)
+            }
+        }
+    }
 
     /** @param id id Room (lokal). Repository menerjemahkannya ke remoteId; id lokal tidak dikirim ke server. */
     fun updateCustomer(id: Int, request: CustomerRequest) {

@@ -312,7 +312,7 @@ class CustomerRepository @Inject constructor(
     }
 
     /**
-     * @param localId id Room. Diterjemahkan ke remoteId di sini; id Room tidak pernah dikirim ke server.
+     * Memperbarui data pelanggan (nama, noHp, spesifikasi lensa) di server & lokal.
      */
     fun updateCustomer(localId: Int, request: CustomerRequest): Flow<Resource<String>> = flow {
         emit(Resource.Loading)
@@ -332,7 +332,7 @@ class CustomerRepository @Inject constructor(
             if (response.isSuccessful) {
                 val updated = local.copy(
                     nama = request.nama,
-                    noHp = request.noHp,
+                    noHp = request.noHp.ifBlank { null },
                     jenisLensa = request.jenisLensa ?: local.jenisLensa,
                     ukuranKiri = request.ukuranKiri ?: local.ukuranKiri,
                     ukuranKanan = request.ukuranKanan ?: local.ukuranKanan,
@@ -354,6 +354,42 @@ class CustomerRepository @Inject constructor(
             }
         } catch (e: IOException) {
             emit(Resource.Error("Terjadi kesalahan koneksi: ${e.localizedMessage}"))
+        }
+    }
+
+    /**
+     * Memperbarui nomor HP pelanggan secara praktis dari dialog edit.
+     * Mengupdate di server bila sudah tersinkron, atau di lokal bila belum tersinkron.
+     */
+    fun updateCustomerPhone(localId: Int, newHp: String): Flow<Resource<String>> = flow {
+        emit(Resource.Loading)
+        val local = customerDao.getById(localId)
+        if (local == null) {
+            emit(Resource.Error(MSG_LOCAL_NOT_FOUND))
+            return@flow
+        }
+
+        val formattedHp = newHp.trim().ifBlank { null }
+        val remoteId = local.remoteId
+
+        if (remoteId != null) {
+            val request = CustomerRequest(
+                nama = local.nama,
+                noHp = formattedHp ?: "",
+                jenisLensa = local.jenisLensa,
+                ukuranKiri = local.ukuranKiri,
+                ukuranKanan = local.ukuranKanan
+            )
+            updateCustomer(localId, request).collect {
+                emit(it)
+            }
+        } else {
+            val updated = local.copy(noHp = formattedHp, isProfileCompleteBackend = null)
+            customerDao.updateCustomer(
+                updated.copy(isProfileCompleteBackend = updated.isProfileComplete())
+            )
+            schedulePendingPushIfNeeded()
+            emit(Resource.Success("Nomor HP tersimpan di lokal (akan disinkron saat online)"))
         }
     }
 

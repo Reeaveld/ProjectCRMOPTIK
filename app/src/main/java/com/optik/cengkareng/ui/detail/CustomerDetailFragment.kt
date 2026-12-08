@@ -65,6 +65,35 @@ class CustomerDetailFragment : Fragment() {
             }
         }
 
+        // Setup Tombol Edit Nomor HP
+        binding.btnEditHp.setOnClickListener {
+            showEditHpDialog()
+        }
+
+        // Tap banner sync untuk memicu sinkronisasi manual
+        binding.tvSyncBanner.setOnClickListener {
+            Toast.makeText(requireContext(), "Menyinkronkan data ke server...", Toast.LENGTH_SHORT).show()
+            viewModel.syncCustomers()
+        }
+
+        // Observasi Event Update Nomor HP / Profil
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.updateCustomerEvent.collect { resource ->
+                    when (resource) {
+                        is com.optik.cengkareng.core.utils.Resource.Loading -> {}
+                        is com.optik.cengkareng.core.utils.Resource.Success -> {
+                            Toast.makeText(requireContext(), resource.data, Toast.LENGTH_SHORT).show()
+                            viewModel.syncCustomers()
+                        }
+                        is com.optik.cengkareng.core.utils.Resource.Error -> {
+                            Toast.makeText(requireContext(), resource.message, Toast.LENGTH_LONG).show()
+                        }
+                    }
+                }
+            }
+        }
+
         // Observasi Data Pelanggan secara Lifecycle-aware
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -74,7 +103,7 @@ class CustomerDetailFragment : Fragment() {
 
                         // 1. Update Header
                         binding.tvNamaDetail.text = customer.nama
-                        binding.tvHpDetail.text = customer.noHp ?: "Belum ada nomor telepon"
+                        binding.tvHpDetail.text = if (!customer.noHp.isNullOrBlank()) customer.noHp else "Belum ada nomor telepon"
                         binding.tvAvatarDetail.text = customer.nama.firstOrNull()?.toString()?.uppercase() ?: "A"
 
                         // 2. Evaluasi status remoteId (Mencegah pengiriman ID lokal ke server)
@@ -91,7 +120,7 @@ class CustomerDetailFragment : Fragment() {
                             }
                         } else {
                             binding.tvSyncBanner.isVisible = true
-                            binding.tvSyncBanner.text = "Belum tersinkron ke server, transaksi dinonaktifkan"
+                            binding.tvSyncBanner.text = "Belum tersinkron ke server. Ketuk untuk sinkronkan sekarang."
                             binding.fabAddTransaction.isEnabled = false
                             binding.fabAddTransaction.alpha = 0.5f
 
@@ -120,6 +149,33 @@ class CustomerDetailFragment : Fragment() {
                 }
             }
         }
+    }
+
+    private fun showEditHpDialog() {
+        val customer = currentCustomer ?: return
+        val currentPhone = customer.noHp ?: ""
+
+        val inputEditText = com.google.android.material.textfield.TextInputEditText(requireContext()).apply {
+            setText(currentPhone)
+            hint = "08xxxxxxxxxx"
+            inputType = android.text.InputType.TYPE_CLASS_PHONE
+        }
+
+        val textInputLayout = com.google.android.material.textfield.TextInputLayout(requireContext()).apply {
+            setPadding(48, 24, 48, 0)
+            addView(inputEditText)
+        }
+
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
+            .setTitle("Edit Nomor HP")
+            .setMessage("Masukkan nomor HP WhatsApp terbaru untuk pelanggan '${customer.nama}':")
+            .setView(textInputLayout)
+            .setPositiveButton("Simpan") { _, _ ->
+                val newHp = inputEditText.text.toString().trim()
+                viewModel.updateCustomerPhone(customer.id, newHp)
+            }
+            .setNegativeButton("Batal", null)
+            .show()
     }
 
     override fun onResume() {
