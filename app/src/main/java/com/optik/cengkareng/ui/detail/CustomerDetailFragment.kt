@@ -70,6 +70,31 @@ class CustomerDetailFragment : Fragment() {
             showEditHpDialog()
         }
 
+        // Setup Tombol Telepon (Membuka Dialer HP Native)
+        binding.btnCall.setOnClickListener {
+            val phone = currentCustomer?.noHp
+            if (!phone.isNullOrBlank()) {
+                val intent = android.content.Intent(android.content.Intent.ACTION_DIAL, android.net.Uri.parse("tel:$phone"))
+                startActivity(intent)
+            } else {
+                Toast.makeText(requireContext(), "Nomor telepon belum tersedia", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        // Setup Tombol WhatsApp (Membuka Chat Pribadi 1-on-1 dengan Pelanggan)
+        binding.btnWhatsApp.setOnClickListener {
+            val phone = currentCustomer?.noHp
+            if (!phone.isNullOrBlank()) {
+                val cleaned = phone.replace(Regex("[^0-9+]"), "").let {
+                    if (it.startsWith("0")) "62" + it.substring(1) else it.replace("+", "")
+                }
+                val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://wa.me/$cleaned"))
+                startActivity(intent)
+            } else {
+                Toast.makeText(requireContext(), "Nomor WhatsApp belum tersedia", Toast.LENGTH_SHORT).show()
+            }
+        }
+
         // Tap banner sync untuk memicu sinkronisasi manual
         binding.tvSyncBanner.setOnClickListener {
             Toast.makeText(requireContext(), "Menyinkronkan data ke server...", Toast.LENGTH_SHORT).show()

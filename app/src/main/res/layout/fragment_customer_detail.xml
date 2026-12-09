@@ -67,13 +67,15 @@
 
                 <ImageButton
                     android:id="@+id/btnEditHp"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:layout_marginStart="6dp"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_marginStart="8dp"
+                    android:padding="2dp"
+                    android:scaleType="fitCenter"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="Edit Nomor HP"
                     android:src="@android:drawable/ic_menu_edit"
-                    app:tint="#3B82F6" />
+                    app:tint="#4B5563" />
             </LinearLayout>
 
             <TextView

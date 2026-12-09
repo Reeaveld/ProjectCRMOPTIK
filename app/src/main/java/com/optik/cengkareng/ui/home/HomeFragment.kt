@@ -57,10 +57,13 @@ class HomeFragment : Fragment() {
         return binding.root
     }
 
+    private var fullCustomerList: List<com.optik.cengkareng.data.local.entity.CustomerEntity> = emptyList()
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         setupRecyclerView()
+        setupSearch()
         setupObserver()
 
         // Sinkronisasi data saat pertama kali dibuka
@@ -73,6 +76,33 @@ class HomeFragment : Fragment() {
         binding.btnImportBpjs.setOnClickListener {
             pdfPickerLauncher.launch("application/pdf")
         }
+    }
+
+    private fun setupSearch() {
+        binding.etSearch.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                filterCustomers(s?.toString().orEmpty())
+            }
+            override fun afterTextChanged(s: android.text.Editable?) {}
+        })
+    }
+
+    private fun filterCustomers(query: String) {
+        val trimmed = query.trim().lowercase()
+        val filtered = if (trimmed.isEmpty()) {
+            fullCustomerList
+        } else {
+            fullCustomerList.filter { customer ->
+                customer.nama.lowercase().contains(trimmed) ||
+                (customer.noHp?.lowercase()?.contains(trimmed) == true)
+            }
+        }
+
+        customerAdapter.submitList(filtered)
+        binding.tvCustomerCount.text = "${filtered.size} Pelanggan"
+        binding.tvEmpty.isVisible = filtered.isEmpty()
+        binding.rvCustomers.isVisible = filtered.isNotEmpty()
     }
 
     private fun handlePdfSelected(uri: Uri) {
@@ -125,10 +155,9 @@ class HomeFragment : Fragment() {
     private fun setupObserver() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.customers.collectLatest { daftarPelanggan ->
-                customerAdapter.submitList(daftarPelanggan)
-                binding.tvCustomerCount.text = "${daftarPelanggan.size} Pelanggan Terdaftar"
-                binding.tvEmpty.isVisible = daftarPelanggan.isEmpty()
-                binding.rvCustomers.isVisible = daftarPelanggan.isNotEmpty()
+                fullCustomerList = daftarPelanggan
+                val currentQuery = binding.etSearch.text?.toString().orEmpty()
+                filterCustomers(currentQuery)
             }
         }
     }
