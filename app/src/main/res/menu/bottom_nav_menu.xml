@@ -6,6 +6,11 @@
         android:title="Pelanggan" />
 
     <item
+        android:id="@+id/conversationListFragment"
+        android:icon="@android:drawable/ic_menu_send"
+        android:title="Live Chat" />
+
+    <item
         android:id="@+id/dashboardFragment"
         android:icon="@drawable/ic_dashboard_24"
         android:title="Dashboard" />

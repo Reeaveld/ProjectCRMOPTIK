@@ -100,4 +100,21 @@ interface ApiService {
         @retrofit2.http.Query("from") from: String,
         @retrofit2.http.Query("to") to: String
     ): Response<com.optik.cengkareng.data.remote.model.CustomerSearchResultResponse>
+
+    /**
+     * WhatsApp Live Chat Inbox API
+     */
+    @GET("whatsapp/conversations")
+    suspend fun getWhatsAppConversations(): Response<com.optik.cengkareng.data.remote.model.ConversationsListResponse>
+
+    @GET("whatsapp/conversations/{id}/messages")
+    suspend fun getWhatsAppMessages(
+        @Path("id") conversationId: Int
+    ): Response<com.optik.cengkareng.data.remote.model.MessagesDetailResponse>
+
+    @POST("whatsapp/conversations/{id}/send")
+    suspend fun sendWhatsAppChatMessage(
+        @Path("id") conversationId: Int,
+        @Body request: com.optik.cengkareng.data.remote.model.SendChatRequest
+    ): Response<com.optik.cengkareng.data.remote.model.SendChatResponse>
 }

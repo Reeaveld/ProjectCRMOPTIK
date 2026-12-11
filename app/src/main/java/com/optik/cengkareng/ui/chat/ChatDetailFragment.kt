@@ -1,0 +1,125 @@
+package com.optik.cengkareng.ui.chat
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.optik.cengkareng.core.utils.Resource
+import com.optik.cengkareng.databinding.FragmentChatDetailBinding
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
+
+@AndroidEntryPoint
+class ChatDetailFragment : Fragment() {
+
+    private var _binding: FragmentChatDetailBinding? = null
+    private val binding get() = _binding!!
+
+    private val args: ChatDetailFragmentArgs by navArgs()
+    private val viewModel: ChatViewModel by viewModels()
+    private lateinit var messageAdapter: MessageAdapter
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentChatDetailBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val conversationId = args.conversationId
+        val customerName = args.customerName
+        val phoneNumber = args.phoneNumber
+
+        binding.toolbar.title = customerName
+        binding.toolbar.subtitle = phoneNumber
+        binding.toolbar.setNavigationOnClickListener {
+            findNavController().navigateUp()
+        }
+
+        setupRecyclerView()
+        observeData()
+
+        binding.btnSend.setOnClickListener {
+            val text = binding.etMessage.text?.toString().orEmpty().trim()
+            if (text.isNotEmpty()) {
+                viewModel.sendMessage(conversationId, text)
+                binding.etMessage.setText("")
+            }
+        }
+
+        viewModel.loadMessages(conversationId)
+    }
+
+    private fun setupRecyclerView() {
+        messageAdapter = MessageAdapter()
+        binding.rvMessages.apply {
+            adapter = messageAdapter
+            layoutManager = LinearLayoutManager(requireContext()).apply {
+                stackFromEnd = true
+            }
+        }
+    }
+
+    private fun observeData() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.messagesState.collect { resource ->
+                    when (resource) {
+                        is Resource.Loading -> {
+                            binding.progressBar.visibility = View.VISIBLE
+                        }
+                        is Resource.Success -> {
+                            binding.progressBar.visibility = View.GONE
+                            messageAdapter.submitList(resource.data.data) {
+                                if (resource.data.data.isNotEmpty()) {
+                                    binding.rvMessages.scrollToPosition(resource.data.data.size - 1)
+                                }
+                            }
+                        }
+                        is Resource.Error -> {
+                            binding.progressBar.visibility = View.GONE
+                            Toast.makeText(requireContext(), resource.message, Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
+            }
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.sendChatEvent.collect { resource ->
+                    when (resource) {
+                        is Resource.Loading -> {
+                            binding.btnSend.isEnabled = false
+                        }
+                        is Resource.Success -> {
+                            binding.btnSend.isEnabled = true
+                        }
+                        is Resource.Error -> {
+                            binding.btnSend.isEnabled = true
+                            Toast.makeText(requireContext(), resource.message, Toast.LENGTH_LONG).show()
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}
