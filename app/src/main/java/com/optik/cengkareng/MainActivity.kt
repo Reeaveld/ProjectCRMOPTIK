@@ -81,6 +81,15 @@ class MainActivity : AppCompatActivity() {
                     }
                     true
                 }
+                R.id.conversationListFragment -> {
+                    if (navController.currentDestination?.id != R.id.conversationListFragment) {
+                        val popped = navController.popBackStack(R.id.conversationListFragment, false)
+                        if (!popped) {
+                            navController.navigate(R.id.conversationListFragment)
+                        }
+                    }
+                    true
+                }
                 R.id.dashboardFragment -> {
                     if (navController.currentDestination?.id != R.id.dashboardFragment) {
                         val popped = navController.popBackStack(R.id.dashboardFragment, false)
@@ -118,11 +127,11 @@ class MainActivity : AppCompatActivity() {
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
                 R.id.homeFragment -> bottomNav.menu.findItem(R.id.homeFragment)?.isChecked = true
+                R.id.conversationListFragment -> bottomNav.menu.findItem(R.id.conversationListFragment)?.isChecked = true
                 R.id.dashboardFragment -> bottomNav.menu.findItem(R.id.dashboardFragment)?.isChecked = true
                 R.id.profileFragment -> bottomNav.menu.findItem(R.id.profileFragment)?.isChecked = true
-                R.id.inputCustomerFragment, R.id.customerDetailFragment, R.id.inputTransactionFragment -> {
-                    // Sub-layar di bawah hierarki Pelanggan: tetap aktifkan tab Pelanggan
-                    bottomNav.menu.findItem(R.id.homeFragment)?.isChecked = true
+                R.id.inputCustomerFragment, R.id.customerDetailFragment, R.id.inputTransactionFragment, R.id.chatDetailFragment -> {
+                    // Sub-layar di bawah hierarki
                 }
             }
         }
@@ -157,4 +166,4 @@ class MainActivity : AppCompatActivity() {
         startActivity(intent)
         finish()
     }
-}
+}
