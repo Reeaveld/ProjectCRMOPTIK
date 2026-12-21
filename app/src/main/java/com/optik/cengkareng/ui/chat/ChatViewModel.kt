@@ -24,10 +24,14 @@ class ChatViewModel @Inject constructor(
     private val _conversationsState = MutableStateFlow<Resource<List<ConversationResponse>>>(Resource.Loading)
     val conversationsState: StateFlow<Resource<List<ConversationResponse>>> = _conversationsState.asStateFlow()
 
-    fun loadConversations() {
+    fun loadConversations(isSilent: Boolean = false) {
         viewModelScope.launch {
             repository.getConversations().collect { result ->
-                _conversationsState.value = result
+                if (isSilent && result is Resource.Loading) {
+                    // Abaikan state Loading pada polling latar belakang agar UI tidak berkedip
+                } else {
+                    _conversationsState.value = result
+                }
             }
         }
     }
@@ -35,10 +39,14 @@ class ChatViewModel @Inject constructor(
     private val _messagesState = MutableStateFlow<Resource<MessagesDetailResponse>>(Resource.Loading)
     val messagesState: StateFlow<Resource<MessagesDetailResponse>> = _messagesState.asStateFlow()
 
-    fun loadMessages(conversationId: Int) {
+    fun loadMessages(conversationId: Int, isSilent: Boolean = false) {
         viewModelScope.launch {
             repository.getMessages(conversationId).collect { result ->
-                _messagesState.value = result
+                if (isSilent && result is Resource.Loading) {
+                    // Abaikan state Loading pada polling latar belakang agar UI tidak berkedip
+                } else {
+                    _messagesState.value = result
+                }
             }
         }
     }

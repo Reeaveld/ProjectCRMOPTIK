@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.optik.cengkareng.core.utils.Resource
 import com.optik.cengkareng.databinding.FragmentConversationListBinding
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
@@ -42,6 +43,16 @@ class ConversationListFragment : Fragment() {
         observeData()
 
         viewModel.loadConversations()
+
+        // Polling Latar Belakang Real-Time (Auto-Refresh setiap 3.5 detik saat layar Inbox aktif)
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                while (isActive) {
+                    kotlinx.coroutines.delay(3500)
+                    viewModel.loadConversations(isSilent = true)
+                }
+            }
+        }
     }
 
     private fun setupRecyclerView() {
