@@ -175,9 +175,11 @@
                 android:layout_marginBottom="4dp"
                 android:hint="Nama atau nomor transaksi"
                 app:startIconDrawable="@drawable/oc_search"
+                app:startIconTint="@color/oc_subtle"
                 app:endIconMode="clear_text">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etSearch"
+                    android:paddingStart="48dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="text"

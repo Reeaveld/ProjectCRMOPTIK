@@ -63,11 +63,12 @@
         android:layout_marginHorizontal="16dp"
         android:layout_marginTop="10dp"
         android:hint="Cari nama atau nomor HP"
-        app:endIconMode="clear_text"
         app:startIconDrawable="@drawable/oc_search"
-        app:startIconTint="@color/oc_subtle">
+        app:startIconTint="@color/oc_subtle"
+        app:endIconMode="clear_text">
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etSearch"
+            android:paddingStart="48dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/oc_dm_medium"
