@@ -20,16 +20,17 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.optik.cengkareng.core.network.AuthInterceptor
 import com.optik.cengkareng.core.utils.Resource
+import com.optik.cengkareng.core.utils.applyScreenInsets
 import com.optik.cengkareng.data.remote.model.BpjsMetadata
 import com.optik.cengkareng.databinding.ActivityBpjsImportBinding
 import com.optik.cengkareng.features.auth.presentation.LoginActivity
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileOutputStream
 import java.text.NumberFormat
 import java.util.Locale
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 
 
 @AndroidEntryPoint
@@ -38,8 +39,6 @@ class BpjsImportActivity : AppCompatActivity() {
     private lateinit var binding: ActivityBpjsImportBinding
     private val viewModel: BpjsImportViewModel by viewModels()
     private lateinit var previewAdapter: BpjsPreviewAdapter
-
-    private var isAllSelected = true
 
     /**
      * Receiver untuk menangani session expired (401) dari AuthInterceptor.
@@ -67,6 +66,10 @@ class BpjsImportActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityBpjsImportBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.applyScreenInsets { typing ->
+            binding.cardSummary.isVisible = !typing
+            binding.tvCommitHint.isVisible = !typing
+        }
 
         setupToolbar()
         setupRecyclerView()
@@ -137,9 +140,7 @@ class BpjsImportActivity : AppCompatActivity() {
 
         // Toggle Select All
         binding.btnToggleSelectAll.setOnClickListener {
-            isAllSelected = !isAllSelected
-            viewModel.selectAll(isAllSelected)
-            binding.btnToggleSelectAll.text = if (isAllSelected) "Batal Semua" else "Pilih Semua"
+            viewModel.selectAll(viewModel.items.value.any { !it.isDuplicate && !it.selected })
         }
 
         // Export CSV
@@ -156,8 +157,8 @@ class BpjsImportActivity : AppCompatActivity() {
             }
 
             MaterialAlertDialogBuilder(this)
-                .setTitle("Konfirmasi Simpan")
-                .setMessage("Simpan ${selectedCount} transaksi klaim BPJS ke database? Jadwal follow-up WhatsApp akan dibuat secara otomatis.")
+                .setTitle("Konfirmasi impor")
+                .setMessage("Simpan ${selectedCount} transaksi klaim BPJS ke sistem? Jadwal follow-up WhatsApp akan dibuat secara otomatis.")
                 .setPositiveButton("Simpan Data") { _, _ ->
                     viewModel.commitSelected()
                 }
@@ -184,7 +185,7 @@ class BpjsImportActivity : AppCompatActivity() {
                             is Resource.Error -> {
                                 binding.loadingOverlay.isVisible = false
                                 MaterialAlertDialogBuilder(this@BpjsImportActivity)
-                                    .setTitle("Gagal Membaca PDF")
+                                    .setTitle("PDF tidak dapat dibaca")
                                     .setMessage(state.message)
                                     .setPositiveButton("Tutup") { _, _ -> finish() }
                                     .setCancelable(false)
@@ -208,8 +209,12 @@ class BpjsImportActivity : AppCompatActivity() {
                 launch {
                     viewModel.filteredItems.collectLatest { list ->
                         previewAdapter.submitList(list)
-                        val totalSelected = viewModel.items.value.count { it.selected && !it.isDuplicate }
-                        binding.btnCommit.text = "KONFIRMASI & SIMPAN (${totalSelected} DATA)"
+                        val eligible = viewModel.items.value.filterNot { it.isDuplicate }
+                        val totalSelected = eligible.count { it.selected }
+                        binding.btnToggleSelectAll.isEnabled = eligible.isNotEmpty()
+                        binding.btnToggleSelectAll.text =
+                            if (eligible.isNotEmpty() && totalSelected == eligible.size) "Batalkan semua" else "Pilih semua"
+                        binding.btnCommit.text = "Konfirmasi dan simpan ($totalSelected)"
                         binding.btnCommit.isEnabled = totalSelected > 0
                     }
                 }
@@ -220,7 +225,7 @@ class BpjsImportActivity : AppCompatActivity() {
                         when (state) {
                             is Resource.Loading -> {
                                 binding.loadingOverlay.isVisible = true
-                                binding.tvLoadingMessage.text = "Menyimpan transaksi ke database..."
+                                binding.tvLoadingMessage.text = "Menyimpan transaksi ke sistem..."
                             }
                             is Resource.Success -> {
                                 binding.loadingOverlay.isVisible = false
@@ -244,7 +249,7 @@ class BpjsImportActivity : AppCompatActivity() {
                             is Resource.Error -> {
                                 binding.loadingOverlay.isVisible = false
                                 MaterialAlertDialogBuilder(this@BpjsImportActivity)
-                                    .setTitle("Gagal Menyimpan Data")
+                                    .setTitle("Data gagal disimpan")
                                     .setMessage(state.message)
                                     .setPositiveButton("OK", null)
                                     .show()
@@ -261,7 +266,7 @@ class BpjsImportActivity : AppCompatActivity() {
         val fpk = meta.nomorFpk ?: "L2512"
         val prov = meta.provider ?: "OPTIK RS CENGKARENG"
         binding.tvFpkInfo.text = "FPK: $fpk • $prov"
-        binding.tvBulanPelayanan.text = "Bulan Pelayanan: ${meta.bulanPelayanan ?: "-"}"
+        binding.tvBulanPelayanan.text = "Bulan pelayanan: ${meta.bulanPelayanan ?: "-"}"
 
         val rupiahFormat = NumberFormat.getCurrencyInstance(Locale("id", "ID"))
         rupiahFormat.maximumFractionDigits = 0

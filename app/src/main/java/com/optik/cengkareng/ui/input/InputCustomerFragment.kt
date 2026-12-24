@@ -50,12 +50,12 @@ class InputCustomerFragment : Fragment() {
         // 2. DYNAMIC UI ROUTING (Ala Frappe / Monica)
         if (customerId == 0) {
             // --- MODE TAMBAH BARU ---
-            binding.tvTitle.text = "Input Pelanggan Baru"
-            binding.btnSimpan.text = "SIMPAN DATA"
+            binding.tvTitle.text = "Tambah pelanggan"
+            binding.btnSimpan.text = "Simpan pelanggan"
         } else {
             // --- MODE EDIT DATA ---
-            binding.tvTitle.text = "Edit Data Pelanggan"
-            binding.btnSimpan.text = "PERBARUI DATA"
+            binding.tvTitle.text = "Edit pelanggan"
+            binding.btnSimpan.text = "Simpan perubahan"
 
             // Mengambil data lama dari database lokal untuk mengisi (Pre-fill) kotak input
             viewLifecycleOwner.lifecycleScope.launch {
@@ -74,7 +74,7 @@ class InputCustomerFragment : Fragment() {
             val hp = binding.etNomorHp.text.toString().trim()
 
             if (nama.isEmpty() || hp.isEmpty()) {
-                Toast.makeText(context, "Nama & HP wajib diisi!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "Isi nama dan nomor WhatsApp.", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -153,7 +153,7 @@ class InputCustomerFragment : Fragment() {
     private fun showLoading(isLoading: Boolean) {
         binding.btnSimpan.isEnabled = !isLoading
         binding.btnSimpan.text = if (isLoading) "" else {
-            if (args.customerId == 0) "SIMPAN DATA" else "PERBARUI DATA"
+            if (args.customerId == 0) "Simpan pelanggan" else "Simpan perubahan"
         }
         binding.progressBar.isVisible = isLoading
     }

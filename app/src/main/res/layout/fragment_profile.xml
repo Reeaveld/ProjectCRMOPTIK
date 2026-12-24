@@ -7,13 +7,11 @@
     android:layout_height="match_parent"
     android:background="@color/oc_background"
     android:fillViewport="true">
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="20dp">
-
         <!-- Header Title -->
         <TextView
             android:layout_width="wrap_content"
@@ -23,16 +21,14 @@
             android:textColor="@color/oc_text"
             android:textSize="22sp"
             android:textStyle="bold" />
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:fontFamily="@font/oc_dm_medium"
-            android:text="Pengaturan Akun &amp; Informasi Sesi Admin"
+            android:text="Akun dan sesi admin"
             android:textColor="@color/oc_subtle"
             android:textSize="13sp" />
-
         <!-- Admin Profile Card Header -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
@@ -43,14 +39,12 @@
             app:cardElevation="0dp"
             app:strokeColor="@color/oc_outline"
             app:strokeWidth="1dp">
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
                 android:padding="20dp">
-
                 <TextView
                     android:id="@+id/tvAvatarProfile"
                     android:layout_width="80dp"
@@ -63,7 +57,6 @@
                     android:textColor="@color/oc_primary"
                     android:textSize="32sp"
                     android:textStyle="bold" />
-
                 <TextView
                     android:id="@+id/tvUserName"
                     android:layout_width="wrap_content"
@@ -74,7 +67,6 @@
                     android:textColor="@color/oc_text"
                     android:textSize="18sp"
                     android:textStyle="bold" />
-
                 <TextView
                     android:id="@+id/tvUserEmail"
                     android:layout_width="wrap_content"
@@ -84,22 +76,20 @@
                     android:text="admin@optikcrm.com"
                     android:textColor="@color/oc_subtle"
                     android:textSize="14sp" />
-
                 <TextView
                     android:id="@+id/tvUserStatus"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@drawable/bg_badge_lens"
+                    android:background="@drawable/oc_tint"
                     android:paddingHorizontal="12dp"
                     android:paddingVertical="4dp"
                     android:fontFamily="@font/oc_dm_bold"
-                    android:text="Sesi Aktif Terautentikasi"
+                    android:text="Sesi aktif"
                     android:textColor="@color/oc_primary"
                     android:textSize="12sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-
         <!-- Section: Cabang & Sistem -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
@@ -110,61 +100,55 @@
             app:cardElevation="0dp"
             app:strokeColor="@color/oc_outline"
             app:strokeWidth="1dp">
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="16dp">
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/oc_dm_bold"
-                    android:text="Informasi Operasional"
+                    android:text="Informasi aplikasi"
                     android:textColor="@color/oc_text"
                     android:textSize="15sp"
                     android:textStyle="bold" />
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:orientation="horizontal">
-
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:fontFamily="@font/oc_dm_medium"
-                        android:text="Cabang Aktif"
+                        android:text="Cabang aktif"
                         android:textColor="@color/oc_subtle"
                         android:textSize="13sp" />
-
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/oc_dm_bold"
                         android:text="Optik RS Cengkareng"
                         android:textColor="@color/oc_text"
-                        android:textSize="13sp" />
+                        android:textSize="13sp"
+                        android:layout_weight="1.4"
+                        android:gravity="end" />
                 </LinearLayout>
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:orientation="horizontal">
-
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:fontFamily="@font/oc_dm_medium"
-                        android:text="Versi Aplikasi"
+                        android:text="Versi aplikasi"
                         android:textColor="@color/oc_subtle"
                         android:textSize="13sp" />
-
                     <TextView
                         android:id="@+id/tvVersion"
                         android:layout_width="wrap_content"
@@ -174,7 +158,6 @@
                         android:textColor="@color/oc_text"
                         android:textSize="13sp" />
                 </LinearLayout>
-
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -185,13 +168,12 @@
                     android:textSize="11sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-
         <!-- Destructive Logout Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogout"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:fontFamily="@font/oc_dm_bold"
             android:text="Keluar dari akun"
@@ -199,7 +181,9 @@
             android:textSize="14sp"
             app:strokeColor="@color/oc_error"
             app:strokeWidth="1dp"
-            app:cornerRadius="12dp" />
-
+            app:cornerRadius="12dp"
+            android:textAllCaps="false"
+            android:letterSpacing="0"
+            android:minHeight="50dp" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

@@ -1,238 +1,244 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F9FAFB">
-
-    <com.google.android.material.appbar.AppBarLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/white"
-        app:elevation="0dp">
-
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            app:navigationIcon="@drawable/ic_arrow_back_24"
-            app:title="Review Impor Klaim BPJS"
-            app:titleTextColor="#111827" />
-    </com.google.android.material.appbar.AppBarLayout>
-
-    <!-- Kontainer Konten Utama -->
+    android:background="@color/oc_background">
     <LinearLayout
-        android:id="@+id/contentLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
-
-        <!-- Card Ringkasan Metadata PDF -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardSummary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="12dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="4dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="1dp"
-            app:strokeColor="#E5E7EB"
-            app:strokeWidth="1dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="12dp">
-
-                <TextView
-                    android:id="@+id/tvFpkInfo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="#1F2937"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    tools:text="FPK: L2512000004029 • OPTIK RS CENGKARENG" />
-
-                <TextView
-                    android:id="@+id/tvBulanPelayanan"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:textColor="#6B7280"
-                    android:textSize="12sp"
-                    tools:text="Bulan Pelayanan: December, 2025" />
-
-                <!-- Grid 2 Statistik -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:background="#F3F4F6"
-                        android:orientation="vertical"
-                        android:padding="8dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Total Tagihan"
-                            android:textColor="#6B7280"
-                            android:textSize="11sp" />
-
-                        <TextView
-                            android:id="@+id/tvTotalTagihan"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="#1E40AF"
-                            android:textSize="15sp"
-                            android:textStyle="bold"
-                            tools:text="Rp 32.340.000" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:background="#F3F4F6"
-                        android:orientation="vertical"
-                        android:padding="8dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Klaim Terbaca"
-                            android:textColor="#6B7280"
-                            android:textSize="11sp" />
-
-                        <TextView
-                            android:id="@+id/tvTotalData"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="#065F46"
-                            android:textSize="15sp"
-                            android:textStyle="bold"
-                            tools:text="141 Data (100% Cocok)" />
-                    </LinearLayout>
-                </LinearLayout>
-
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Baris Aksi Cepat & Pencarian -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="12dp"
-            android:layout_marginVertical="4dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnToggleSelectAll"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Pilih Semua"
-                android:textSize="12sp" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnExportCsv"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Unduh CSV"
-                android:textSize="12sp"
-                app:cornerRadius="8dp" />
-        </LinearLayout>
-
-        <!-- Kotak Pencarian Pasien -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilSearch"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="12dp"
-            android:layout_marginBottom="4dp"
-            android:hint="Cari nama atau nomor transaksi..."
-            app:boxCornerRadiusBottomEnd="8dp"
-            app:boxCornerRadiusBottomStart="8dp"
-            app:boxCornerRadiusTopEnd="8dp"
-            app:boxCornerRadiusTopStart="8dp">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etSearch"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="text"
-                android:textSize="13sp" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- List Data Preview (141 baris) -->
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvPreview"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:clipToPadding="false"
-            android:paddingBottom="80dp"
-            tools:listitem="@layout/item_bpjs_preview" />
-
-    </LinearLayout>
-
-    <!-- Bottom Sticky Action Container -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/bottomActionCard"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
-        app:cardCornerRadius="0dp"
-        app:cardElevation="8dp"
-        app:strokeColor="#E5E7EB"
-        app:strokeWidth="1dp">
-
-        <LinearLayout
+        android:orientation="vertical">
+        <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/white"
-            android:orientation="vertical"
-            android:padding="12dp">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnCommit"
+            app:elevation="0dp">
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:text="KONFIRMASI &amp; SIMPAN (141 DATA)"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                app:cornerRadius="10dp" />
-
-            <TextView
-                android:id="@+id/tvCommitHint"
-                android:layout_width="wrap_content"
+                android:layout_height="?attr/actionBarSize"
+                app:navigationIcon="@drawable/ic_arrow_back_24"
+                app:title="Tinjau klaim BPJS"
+                app:titleTextColor="@color/oc_text"
+                android:background="@color/oc_surface"
+                app:titleTextAppearance="@style/OcToolbarTitle"
+                app:navigationContentDescription="Kembali" />
+        </com.google.android.material.appbar.AppBarLayout>
+        <LinearLayout
+            android:id="@+id/contentLayout"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:orientation="vertical"
+            android:layout_weight="1">
+            <!-- Card Ringkasan Metadata PDF -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardSummary"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="4dp"
-                android:text="Data akan tersimpan dan jadwal follow-up WA otomatis dibuat"
-                android:textColor="#6B7280"
-                android:textSize="11sp" />
+                android:layout_marginHorizontal="12dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="4dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/oc_outline"
+                app:strokeWidth="1dp"
+                app:cardBackgroundColor="@color/oc_surface">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+                    <TextView
+                        android:id="@+id/tvFpkInfo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/oc_text"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        tools:text="FPK: L2512000004029 • OPTIK RS CENGKARENG"
+                        android:fontFamily="@font/oc_dm_bold" />
+                    <TextView
+                        android:id="@+id/tvBulanPelayanan"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="@color/oc_subtle"
+                        android:textSize="12sp"
+                        tools:text="Bulan Pelayanan: December, 2025"
+                        android:fontFamily="@font/oc_dm_medium" />
+                    <!-- Grid 2 Statistik -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@drawable/oc_tint"
+                            android:orientation="vertical"
+                            android:padding="8dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Total Tagihan"
+                                android:textColor="@color/oc_subtle"
+                                android:textSize="11sp"
+                                android:fontFamily="@font/oc_dm_medium" />
+                            <TextView
+                                android:id="@+id/tvTotalTagihan"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/oc_primary"
+                                android:textSize="14sp"
+                                android:textStyle="bold"
+                                tools:text="Rp 32.340.000"
+                                android:fontFamily="@font/oc_dm_extrabold" />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/oc_tint"
+                            android:orientation="vertical"
+                            android:padding="8dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Klaim Terbaca"
+                                android:textColor="@color/oc_subtle"
+                                android:textSize="11sp"
+                                android:fontFamily="@font/oc_dm_medium" />
+                            <TextView
+                                android:id="@+id/tvTotalData"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/oc_primary"
+                                android:textSize="14sp"
+                                android:textStyle="bold"
+                                tools:text="141 Data (100% Cocok)"
+                                android:fontFamily="@font/oc_dm_extrabold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <!-- Baris Aksi Cepat & Pencarian -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:layout_marginVertical="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnToggleSelectAll"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pilih semua"
+                    android:textSize="12sp"
+                    android:textAllCaps="false"
+                    android:fontFamily="@font/oc_dm_bold"
+                    android:letterSpacing="0"
+                    android:minHeight="48dp"
+                    app:cornerRadius="12dp"
+                    android:paddingHorizontal="10dp" />
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnExportCsv"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Unduh CSV"
+                    android:textSize="12sp"
+                    app:cornerRadius="12dp"
+                    android:textAllCaps="false"
+                    android:fontFamily="@font/oc_dm_bold"
+                    android:letterSpacing="0"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="10dp" />
+            </LinearLayout>
+            <!-- Kotak Pencarian Pasien -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilSearch"
+                style="@style/OcField"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:layout_marginBottom="4dp"
+                android:hint="Nama atau nomor transaksi"
+                app:startIconDrawable="@drawable/oc_search"
+                app:endIconMode="clear_text">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etSearch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/oc_dm_medium"
+                    android:textColor="@color/oc_text"
+                    android:minHeight="50dp" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <!-- List Data Preview (141 baris) -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvPreview"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:paddingBottom="12dp"
+                tools:listitem="@layout/item_bpjs_preview" />
         </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/bottomActionCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="0dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/oc_outline"
+            app:strokeWidth="0dp"
+            app:cardBackgroundColor="@color/oc_surface">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:orientation="vertical"
+                android:padding="12dp">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCommit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Simpan klaim"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="12dp"
+                    android:textAllCaps="false"
+                    android:fontFamily="@font/oc_dm_bold"
+                    android:letterSpacing="0"
+                    android:minHeight="52dp" />
+                <TextView
+                    android:id="@+id/tvCommitHint"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="4dp"
+                    android:text="Jadwal WhatsApp untuk profil yang belum lengkap akan ditunda."
+                    android:textColor="@color/oc_subtle"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/oc_dm_medium"
+                    android:gravity="center" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+    <!-- Kontainer Konten Utama -->
+    <!-- Bottom Sticky Action Container -->
     <!-- Overlay Loading Saat Parsing / Commit -->
     <FrameLayout
         android:id="@+id/loadingOverlay"
@@ -242,37 +248,36 @@
         android:clickable="true"
         android:focusable="true"
         android:visibility="gone">
-
         <com.google.android.material.card.MaterialCardView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:layout_margin="32dp"
             app:cardCornerRadius="16dp"
-            app:cardElevation="6dp">
-
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="@color/oc_surface"
+            app:strokeWidth="1dp"
+            app:strokeColor="@color/oc_outline">
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:padding="24dp">
-
                 <ProgressBar
                     android:layout_width="48dp"
                     android:layout_height="48dp" />
-
                 <TextView
                     android:id="@+id/tvLoadingMessage"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="Memproses file PDF klaim BPJS..."
-                    android:textColor="#1F2937"
+                    android:textColor="@color/oc_text"
                     android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:fontFamily="@font/oc_dm_bold" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
     </FrameLayout>
-
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

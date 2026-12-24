@@ -1,5 +1,6 @@
 package com.optik.cengkareng.ui.chat
 
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -13,6 +14,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.optik.cengkareng.core.utils.AvatarHelper
 import com.optik.cengkareng.core.utils.Resource
 import com.optik.cengkareng.databinding.FragmentChatDetailBinding
 import dagger.hilt.android.AndroidEntryPoint
@@ -45,8 +47,14 @@ class ChatDetailFragment : Fragment() {
         val customerName = args.customerName
         val phoneNumber = args.phoneNumber
 
-        binding.toolbar.title = customerName
-        binding.toolbar.subtitle = phoneNumber
+        binding.chatName.text = customerName
+        binding.chatPhone.text = phoneNumber
+        val palette = AvatarHelper.getPalette(customerName)
+        binding.chatAvatar.apply {
+            text = AvatarHelper.getInitials(customerName)
+            backgroundTintList = ColorStateList.valueOf(palette.bgColor)
+            setTextColor(palette.fgColor)
+        }
         binding.toolbar.setNavigationOnClickListener {
             findNavController().navigateUp()
         }
@@ -57,8 +65,9 @@ class ChatDetailFragment : Fragment() {
         binding.btnSend.setOnClickListener {
             val text = binding.etMessage.text?.toString().orEmpty().trim()
             if (text.isNotEmpty()) {
+                binding.btnSend.isEnabled = false
+                binding.etMessage.isEnabled = false
                 viewModel.sendMessage(conversationId, text)
-                binding.etMessage.setText("")
             }
         }
 
@@ -118,9 +127,12 @@ class ChatDetailFragment : Fragment() {
                             binding.btnSend.isEnabled = false
                         }
                         is Resource.Success -> {
+                            binding.etMessage.text?.clear()
+                            binding.etMessage.isEnabled = true
                             binding.btnSend.isEnabled = true
                         }
                         is Resource.Error -> {
+                            binding.etMessage.isEnabled = true
                             binding.btnSend.isEnabled = true
                             Toast.makeText(requireContext(), resource.message, Toast.LENGTH_LONG).show()
                         }

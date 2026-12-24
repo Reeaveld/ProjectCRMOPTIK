@@ -66,9 +66,9 @@ class BpjsPreviewAdapter(
                 val inputFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
                 val outputFormat = SimpleDateFormat("dd MMM yyyy", Locale("id", "ID"))
                 val date = inputFormat.parse(item.transactionDate)
-                "📅 " + if (date != null) outputFormat.format(date) else item.transactionDate
+                if (date != null) outputFormat.format(date) else item.transactionDate
             } catch (e: Exception) {
-                "📅 ${item.transactionDate}"
+                item.transactionDate
             }
             binding.tvDate.text = formattedDate
 
@@ -91,7 +91,7 @@ class BpjsPreviewAdapter(
                     binding.tilPhone.isEnabled = false
                     binding.cardContainer.alpha = 0.55f
                     binding.cardContainer.strokeColor = Color.parseColor("#D1D5DB")
-                    binding.tvStatusBadge.text = "SUDAH TERDAFTAR"
+                    binding.tvStatusBadge.text = "Sudah terdaftar"
                     binding.tvStatusBadge.background = ContextCompat.getDrawable(itemView.context, R.drawable.bg_badge_gray)
                     binding.tvStatusBadge.setTextColor(Color.parseColor("#4B5563"))
                 }
@@ -101,8 +101,8 @@ class BpjsPreviewAdapter(
                     binding.tilPhone.isEnabled = true
                     binding.cardContainer.alpha = 1.0f
                     binding.cardContainer.strokeColor = Color.parseColor("#93C5FD")
-                    binding.tvStatusBadge.text = "PASIEN LAMA"
-                    binding.tvStatusBadge.background = ContextCompat.getDrawable(itemView.context, R.drawable.bg_badge_blue)
+                    binding.tvStatusBadge.text = "Pasien lama"
+                    binding.tvStatusBadge.background = ContextCompat.getDrawable(itemView.context, R.drawable.bg_badge_lens)
                     binding.tvStatusBadge.setTextColor(Color.parseColor("#1E40AF"))
                 }
                 else -> {
@@ -111,9 +111,9 @@ class BpjsPreviewAdapter(
                     binding.tilPhone.isEnabled = true
                     binding.cardContainer.alpha = 1.0f
                     binding.cardContainer.strokeColor = Color.parseColor("#E5E7EB")
-                    binding.tvStatusBadge.text = "PASIEN BARU"
-                    binding.tvStatusBadge.background = ContextCompat.getDrawable(itemView.context, R.drawable.bg_badge_green)
-                    binding.tvStatusBadge.setTextColor(Color.parseColor("#065F46"))
+                    binding.tvStatusBadge.text = "Pasien baru"
+                    binding.tvStatusBadge.background = ContextCompat.getDrawable(itemView.context, R.drawable.oc_tint)
+                    binding.tvStatusBadge.setTextColor(Color.parseColor("#1038BD"))
                 }
             }
         }

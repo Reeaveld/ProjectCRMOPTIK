@@ -9,6 +9,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.optik.cengkareng.MainActivity
 import com.optik.cengkareng.core.utils.Resource
+import com.optik.cengkareng.core.utils.applyScreenInsets
 import com.optik.cengkareng.databinding.ActivityLoginBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
@@ -24,6 +25,9 @@ class LoginActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.applyScreenInsets()
+        binding.root.applyScreenInsets()
+        binding.root.applyScreenInsets()
 
         setupObserver()
         setupListeners()

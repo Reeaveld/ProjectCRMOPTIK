@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/oc_background">
-
     <!-- Header / App Bar -->
     <LinearLayout
         android:layout_width="match_parent"
@@ -17,13 +17,11 @@
         android:paddingVertical="12dp"
         android:background="@color/oc_surface"
         android:elevation="1dp">
-
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical">
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -32,36 +30,28 @@
                 android:textSize="20sp"
                 android:textStyle="bold"
                 android:textColor="@color/oc_text" />
-
             <TextView
                 android:id="@+id/tvSubHeader"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/oc_dm_medium"
-                android:text="WhatsApp Official Optik RS Cengkareng"
+                android:text="WhatsApp • Optik RS Cengkareng"
                 android:textSize="12sp"
                 android:textColor="@color/oc_subtle" />
         </LinearLayout>
     </LinearLayout>
-
     <!-- Search Bar -->
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilSearchChat"
-        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        style="@style/OcField"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
         android:layout_marginTop="10dp"
-        android:hint="Cari percakapan..."
+        android:hint="Cari nama, nomor, atau pesan"
         app:endIconMode="clear_text"
-        app:startIconDrawable="@android:drawable/ic_menu_search"
-        app:startIconTint="@color/oc_subtle"
-        app:boxStrokeColor="@color/oc_primary"
-        app:boxCornerRadiusTopStart="12dp"
-        app:boxCornerRadiusTopEnd="12dp"
-        app:boxCornerRadiusBottomStart="12dp"
-        app:boxCornerRadiusBottomEnd="12dp">
-
+        app:startIconDrawable="@drawable/oc_search"
+        app:startIconTint="@color/oc_subtle">
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etSearchChat"
             android:layout_width="match_parent"
@@ -70,9 +60,10 @@
             android:inputType="text"
             android:maxLines="1"
             android:paddingVertical="10dp"
-            android:textSize="14sp" />
+            android:textSize="14sp"
+            android:textColor="@color/oc_text"
+            android:minHeight="50dp" />
     </com.google.android.material.textfield.TextInputLayout>
-
     <!-- Filter Chips -->
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/chipGroupChatFilter"
@@ -80,8 +71,8 @@
         android:layout_height="wrap_content"
         android:paddingHorizontal="16dp"
         android:paddingVertical="4dp"
-        app:singleSelection="true">
-
+        app:singleSelection="true"
+        app:selectionRequired="true">
         <com.google.android.material.chip.Chip
             android:id="@+id/chipAllChats"
             style="@style/Widget.MaterialComponents.Chip.Choice"
@@ -91,22 +82,31 @@
             android:fontFamily="@font/oc_dm_bold"
             android:text="Semua"
             android:textSize="12sp"
-            app:chipBackgroundColor="@color/oc_primary_container"
-            app:chipStrokeWidth="0dp" />
-
+            app:chipBackgroundColor="@color/oc_filter_fill"
+            app:chipStrokeWidth="1dp"
+            app:chipStrokeColor="@color/oc_filter_border"
+            app:checkedIconVisible="true"
+            app:checkedIconTint="@color/oc_primary"
+            android:textColor="@color/oc_filter_label"
+            app:chipCornerRadius="12dp"
+            app:ensureMinTouchTargetSize="true" />
         <com.google.android.material.chip.Chip
             android:id="@+id/chipUnreadChats"
             style="@style/Widget.MaterialComponents.Chip.Choice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/oc_dm_medium"
+            android:fontFamily="@font/oc_dm_bold"
             android:text="Belum dibaca"
             android:textSize="12sp"
-            app:chipBackgroundColor="@color/oc_surface"
-            app:chipStrokeColor="@color/oc_outline"
-            app:chipStrokeWidth="1dp" />
+            app:chipBackgroundColor="@color/oc_filter_fill"
+            app:chipStrokeColor="@color/oc_filter_border"
+            app:chipStrokeWidth="1dp"
+            app:checkedIconVisible="true"
+            app:checkedIconTint="@color/oc_primary"
+            android:textColor="@color/oc_filter_label"
+            app:chipCornerRadius="12dp"
+            app:ensureMinTouchTargetSize="true" />
     </com.google.android.material.chip.ChipGroup>
-
     <ProgressBar
         android:id="@+id/progressBar"
         android:layout_width="wrap_content"
@@ -114,7 +114,6 @@
         android:layout_gravity="center"
         android:layout_marginTop="32dp"
         android:visibility="gone" />
-
     <TextView
         android:id="@+id/tvEmpty"
         android:layout_width="wrap_content"
@@ -125,8 +124,9 @@
         android:text="Belum ada obrolan WhatsApp masuk."
         android:textColor="@color/oc_subtle"
         android:textSize="14sp"
-        android:visibility="gone" />
-
+        android:visibility="gone"
+        android:gravity="center"
+        android:paddingHorizontal="20dp" />
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvConversations"
         android:layout_width="match_parent"
@@ -134,5 +134,4 @@
         android:clipToPadding="false"
         android:paddingVertical="4dp"
         tools:listitem="@layout/item_conversation" />
-
 </LinearLayout>

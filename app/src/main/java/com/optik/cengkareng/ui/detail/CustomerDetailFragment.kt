@@ -1,5 +1,6 @@
 package com.optik.cengkareng.ui.detail
 
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -14,6 +15,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.google.android.material.tabs.TabLayoutMediator
+import com.optik.cengkareng.core.utils.AvatarHelper
 import com.optik.cengkareng.data.local.entity.CustomerEntity
 import com.optik.cengkareng.databinding.FragmentCustomerDetailBinding
 import com.optik.cengkareng.features.customer.presentation.CustomerViewModel
@@ -65,7 +67,7 @@ class CustomerDetailFragment : Fragment() {
             }
         }
 
-        // Setup Tombol Edit Nomor HP
+        // Setup Tombol Ubah nomor WhatsApp
         binding.btnEditHp.setOnClickListener {
             showEditHpDialog()
         }
@@ -129,7 +131,12 @@ class CustomerDetailFragment : Fragment() {
                         // 1. Update Header
                         binding.tvNamaDetail.text = customer.nama
                         binding.tvHpDetail.text = if (!customer.noHp.isNullOrBlank()) customer.noHp else "Belum ada nomor telepon"
-                        binding.tvAvatarDetail.text = customer.nama.firstOrNull()?.toString()?.uppercase() ?: "A"
+                        val palette = AvatarHelper.getPalette(customer.nama)
+                        binding.tvAvatarDetail.apply {
+                            text = AvatarHelper.getInitials(customer.nama)
+                            backgroundTintList = ColorStateList.valueOf(palette.bgColor)
+                            setTextColor(palette.fgColor)
+                        }
 
                         // 2. Evaluasi status remoteId (Mencegah pengiriman ID lokal ke server)
                         val remoteId = customer.remoteId
@@ -145,7 +152,7 @@ class CustomerDetailFragment : Fragment() {
                             }
                         } else {
                             binding.tvSyncBanner.isVisible = true
-                            binding.tvSyncBanner.text = "Belum tersinkron ke server. Ketuk untuk sinkronkan sekarang."
+                            binding.tvSyncBanner.text = "Belum tersinkron. Ketuk untuk menyinkronkan data."
                             binding.fabAddTransaction.isEnabled = false
                             binding.fabAddTransaction.alpha = 0.5f
 
@@ -192,7 +199,7 @@ class CustomerDetailFragment : Fragment() {
         }
 
         com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
-            .setTitle("Edit Nomor HP")
+            .setTitle("Ubah nomor WhatsApp")
             .setMessage("Masukkan nomor HP WhatsApp terbaru untuk pelanggan '${customer.nama}':")
             .setView(textInputLayout)
             .setPositiveButton("Simpan") { _, _ ->

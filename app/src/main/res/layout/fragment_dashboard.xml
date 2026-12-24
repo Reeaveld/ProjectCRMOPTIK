@@ -1,53 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/oc_background">
-
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeRefresh"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
-
         <androidx.core.widget.NestedScrollView
             android:id="@+id/nestedScrollView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:fillViewport="true">
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
-
+                android:padding="16dp"
+                android:paddingBottom="28dp">
                 <!-- 1. Header Section -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/oc_bricolage_extrabold"
                         android:text="Dasbor"
                         android:textColor="@color/oc_text"
-                        android:textSize="22sp"
+                        android:textSize="25sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:fontFamily="@font/oc_dm_medium"
-                        android:text="Ringkasan Performa &amp; Analitik CRM Optik"
+                        android:text="Pendapatan, pelanggan, dan tindak lanjut"
                         android:textColor="@color/oc_subtle"
                         android:textSize="13sp" />
                 </LinearLayout>
-
                 <!-- 2. Date Range Selector Card -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardDateRange"
@@ -61,35 +56,30 @@
                     app:cardElevation="0dp"
                     app:strokeColor="@color/oc_outline"
                     app:strokeWidth="1dp">
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:padding="14dp">
-
                         <ImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:src="@drawable/ic_calendar_today_24"
                             app:tint="@color/oc_primary" />
-
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:orientation="vertical">
-
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/oc_dm_medium"
-                                android:text="Rentang Tanggal Analisis"
+                                android:text="Periode analisis"
                                 android:textColor="@color/oc_subtle"
                                 android:textSize="12sp" />
-
                             <TextView
                                 android:id="@+id/tvDateRangeText"
                                 android:layout_width="wrap_content"
@@ -100,12 +90,10 @@
                                 android:textStyle="bold"
                                 tools:text="Bulan Ini (Dec 2026)" />
                         </LinearLayout>
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/bg_circle_avatar"
-                            android:backgroundTint="@color/oc_primary_container"
+                            android:background="@drawable/oc_tint"
                             android:paddingStart="10dp"
                             android:paddingTop="4dp"
                             android:paddingEnd="10dp"
@@ -114,47 +102,55 @@
                             android:text="Ubah"
                             android:textColor="@color/oc_primary"
                             android:textSize="12sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            android:paddingVertical="8dp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
-
                 <!-- Quick Filter Chips -->
                 <HorizontalScrollView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:scrollbars="none">
-
                     <com.google.android.material.chip.ChipGroup
                         android:id="@+id/chipGroupQuickFilters"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        app:singleSelection="true">
-
+                        app:singleSelection="true"
+                        app:singleLine="true"
+                        app:selectionRequired="true">
                         <com.google.android.material.chip.Chip
                             android:id="@+id/chipToday"
                             style="@style/Widget.MaterialComponents.Chip.Choice"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/oc_dm_medium"
-                            android:text="Hari Ini"
+                            android:fontFamily="@font/oc_dm_bold"
+                            android:text="Hari ini"
                             android:textSize="12sp"
-                            app:chipBackgroundColor="@color/oc_surface"
-                            app:chipStrokeColor="@color/oc_outline"
-                            app:chipStrokeWidth="1dp" />
-
+                            app:chipBackgroundColor="@color/oc_filter_fill"
+                            app:chipStrokeColor="@color/oc_filter_border"
+                            app:chipStrokeWidth="1dp"
+                            app:checkedIconVisible="true"
+                            app:checkedIconTint="@color/oc_primary"
+                            android:textColor="@color/oc_filter_label"
+                            app:chipCornerRadius="12dp"
+                            app:ensureMinTouchTargetSize="true" />
                         <com.google.android.material.chip.Chip
                             android:id="@+id/chip7Days"
                             style="@style/Widget.MaterialComponents.Chip.Choice"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/oc_dm_medium"
-                            android:text="7 Hari Terakhir"
+                            android:fontFamily="@font/oc_dm_bold"
+                            android:text="7 hari terakhir"
                             android:textSize="12sp"
-                            app:chipBackgroundColor="@color/oc_surface"
-                            app:chipStrokeColor="@color/oc_outline"
-                            app:chipStrokeWidth="1dp" />
-
+                            app:chipBackgroundColor="@color/oc_filter_fill"
+                            app:chipStrokeColor="@color/oc_filter_border"
+                            app:chipStrokeWidth="1dp"
+                            app:checkedIconVisible="true"
+                            app:checkedIconTint="@color/oc_primary"
+                            android:textColor="@color/oc_filter_label"
+                            app:chipCornerRadius="12dp"
+                            app:ensureMinTouchTargetSize="true" />
                         <com.google.android.material.chip.Chip
                             android:id="@+id/chipThisMonth"
                             style="@style/Widget.MaterialComponents.Chip.Choice"
@@ -162,72 +158,86 @@
                             android:layout_height="wrap_content"
                             android:checked="true"
                             android:fontFamily="@font/oc_dm_bold"
-                            android:text="Bulan Ini"
+                            android:text="Bulan ini"
                             android:textSize="12sp"
-                            app:chipBackgroundColor="@color/oc_primary_container"
-                            app:chipStrokeWidth="0dp" />
-
+                            app:chipBackgroundColor="@color/oc_filter_fill"
+                            app:chipStrokeWidth="1dp"
+                            app:chipStrokeColor="@color/oc_filter_border"
+                            app:checkedIconVisible="true"
+                            app:checkedIconTint="@color/oc_primary"
+                            android:textColor="@color/oc_filter_label"
+                            app:chipCornerRadius="12dp"
+                            app:ensureMinTouchTargetSize="true" />
                         <com.google.android.material.chip.Chip
                             android:id="@+id/chipThisYear"
                             style="@style/Widget.MaterialComponents.Chip.Choice"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/oc_dm_medium"
-                            android:text="Tahun Ini"
+                            android:fontFamily="@font/oc_dm_bold"
+                            android:text="Tahun ini"
                             android:textSize="12sp"
-                            app:chipBackgroundColor="@color/oc_surface"
-                            app:chipStrokeColor="@color/oc_outline"
-                            app:chipStrokeWidth="1dp" />
-
+                            app:chipBackgroundColor="@color/oc_filter_fill"
+                            app:chipStrokeColor="@color/oc_filter_border"
+                            app:chipStrokeWidth="1dp"
+                            app:checkedIconVisible="true"
+                            app:checkedIconTint="@color/oc_primary"
+                            android:textColor="@color/oc_filter_label"
+                            app:chipCornerRadius="12dp"
+                            app:ensureMinTouchTargetSize="true" />
                         <com.google.android.material.chip.Chip
                             android:id="@+id/chipCustom"
                             style="@style/Widget.MaterialComponents.Chip.Choice"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/oc_dm_medium"
-                            android:text="Kustom..."
+                            android:fontFamily="@font/oc_dm_bold"
+                            android:text="Pilih tanggal"
                             android:textSize="12sp"
-                            app:chipBackgroundColor="@color/oc_surface"
-                            app:chipStrokeColor="@color/oc_outline"
-                            app:chipStrokeWidth="1dp" />
+                            app:chipBackgroundColor="@color/oc_filter_fill"
+                            app:chipStrokeColor="@color/oc_filter_border"
+                            app:chipStrokeWidth="1dp"
+                            app:checkedIconVisible="true"
+                            app:checkedIconTint="@color/oc_primary"
+                            android:textColor="@color/oc_filter_label"
+                            app:chipCornerRadius="12dp"
+                            app:ensureMinTouchTargetSize="true" />
                     </com.google.android.material.chip.ChipGroup>
                 </HorizontalScrollView>
-
                 <!-- Featured Revenue Card (Cobalt Highlight Card) -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     app:cardBackgroundColor="@color/oc_primary"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
                     app:strokeWidth="0dp">
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="16dp">
-
+                        android:padding="20dp">
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/oc_dm_medium"
-                            android:text="Total Pendapatan Optik"
+                            android:fontFamily="@font/oc_dm_bold"
+                            android:text="Total pendapatan"
                             android:textColor="@color/oc_primary_container"
-                            android:textSize="12sp" />
-
+                            android:textSize="14sp" />
                         <TextView
                             android:id="@+id/tvKpiRevenue"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:fontFamily="@font/oc_dm_extrabold"
                             android:textColor="@color/white"
-                            android:textSize="28sp"
+                            android:textSize="30sp"
                             android:textStyle="bold"
-                            tools:text="Rp 32.340.000" />
-
+                            tools:text="Rp 32.340.000"
+                            android:maxLines="1"
+                            android:autoSizeTextType="uniform"
+                            android:autoSizeMinTextSize="13sp"
+                            android:autoSizeMaxTextSize="30sp"
+                            android:autoSizeStepGranularity="1sp" />
                         <TextView
                             android:id="@+id/tvKpiRevenueDiff"
                             android:layout_width="wrap_content"
@@ -239,42 +249,35 @@
                             tools:text="+8.2% vs periode lalu" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
-
-                <!-- KPI Grid (4 Cards: Total Pelanggan, Transaksi, Follow-Up, Rate) -->
-                <GridLayout
+                <!-- Pelanggan dan transaksi -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:columnCount="2"
-                    android:rowCount="2"
-                    android:useDefaultMargins="true">
-
+                    android:orientation="horizontal"
+                    android:baselineAligned="false">
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_columnWeight="1"
+                        android:layout_height="match_parent"
                         android:layout_marginEnd="4dp"
-                        android:layout_marginBottom="8dp"
                         app:cardBackgroundColor="@color/oc_surface"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
                         app:strokeColor="@color/oc_outline"
-                        app:strokeWidth="1dp">
-
+                        app:strokeWidth="1dp"
+                        android:layout_weight="1">
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            android:padding="12dp">
-
+                            android:padding="13dp">
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/oc_dm_medium"
-                                android:text="Total Pelanggan"
+                                android:fontFamily="@font/oc_dm_bold"
+                                android:text="Total pelanggan"
                                 android:textColor="@color/oc_subtle"
                                 android:textSize="12sp" />
-
                             <TextView
                                 android:id="@+id/tvKpiTotalCustomers"
                                 android:layout_width="wrap_content"
@@ -285,45 +288,39 @@
                                 android:textSize="22sp"
                                 android:textStyle="bold"
                                 tools:text="347" />
-
                             <TextView
                                 android:id="@+id/tvKpiNewCustomersDiff"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:fontFamily="@font/oc_dm_medium"
-                                android:textColor="@color/oc_primary"
-                                android:textSize="11sp"
+                                android:textColor="@color/oc_subtle"
+                                android:textSize="12sp"
                                 tools:text="+23 baru periode ini" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
-
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_columnWeight="1"
+                        android:layout_height="match_parent"
                         android:layout_marginStart="4dp"
-                        android:layout_marginBottom="8dp"
                         app:cardBackgroundColor="@color/oc_surface"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
                         app:strokeColor="@color/oc_outline"
-                        app:strokeWidth="1dp">
-
+                        app:strokeWidth="1dp"
+                        android:layout_weight="1">
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            android:padding="12dp">
-
+                            android:padding="13dp">
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/oc_dm_medium"
+                                android:fontFamily="@font/oc_dm_bold"
                                 android:text="Transaksi"
                                 android:textColor="@color/oc_subtle"
                                 android:textSize="12sp" />
-
                             <TextView
                                 android:id="@+id/tvKpiTransactions"
                                 android:layout_width="wrap_content"
@@ -334,111 +331,108 @@
                                 android:textSize="22sp"
                                 android:textStyle="bold"
                                 tools:text="89" />
-
                             <TextView
                                 android:id="@+id/tvKpiTransactionsDiff"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:fontFamily="@font/oc_dm_medium"
-                                android:textColor="@color/oc_primary"
-                                android:textSize="11sp"
+                                android:textColor="@color/oc_subtle"
+                                android:textSize="12sp"
                                 tools:text="+12 vs sebelumnya" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_columnWeight="1"
-                        android:layout_marginEnd="4dp"
-                        app:cardBackgroundColor="@color/oc_surface"
-                        app:cardCornerRadius="16dp"
-                        app:cardElevation="0dp"
-                        app:strokeColor="@color/oc_outline"
-                        app:strokeWidth="1dp">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:padding="12dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/oc_dm_medium"
-                                android:text="Follow-Up Terkirim"
-                                android:textColor="@color/oc_subtle"
-                                android:textSize="12sp" />
-
-                            <TextView
-                                android:id="@+id/tvKpiFollowUpSent"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:fontFamily="@font/oc_dm_extrabold"
-                                android:textColor="@color/oc_text"
-                                android:textSize="20sp"
-                                android:textStyle="bold"
-                                tools:text="156 / 178" />
-
-                            <TextView
-                                android:id="@+id/tvKpiFollowUpRate"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:fontFamily="@font/oc_dm_medium"
-                                android:textColor="@color/oc_primary"
-                                android:textSize="11sp"
-                                tools:text="Rate: 87.6% Sukses" />
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
-                </GridLayout>
-
-                <!-- Retention Section (RPR & RCR 2 Columns) -->
-                <GridLayout
+                </LinearLayout>
+                <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:columnCount="2">
-
+                    app:cardBackgroundColor="@color/oc_surface"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/oc_outline"
+                    app:strokeWidth="1dp"
+                    android:layout_marginTop="10dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/oc_dm_bold"
+                            android:text="Pesan masuk antrean WhatsApp"
+                            android:textColor="@color/oc_text"
+                            android:textSize="14sp" />
+                        <TextView
+                            android:id="@+id/tvKpiFollowUpSent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="@font/oc_dm_extrabold"
+                            android:textColor="@color/oc_primary"
+                            android:textSize="23sp"
+                            android:textStyle="bold"
+                            tools:text="156 / 178" />
+                        <TextView
+                            android:id="@+id/tvKpiFollowUpRate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/oc_dm_medium"
+                            android:textColor="@color/oc_subtle"
+                            android:textSize="12sp"
+                            tools:text="Rate: 87.6% Sukses" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <!-- Retention Section (RPR & RCR 2 Columns) -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="2dp"
+                    android:text="Retensi pelanggan"
+                    android:textSize="18sp"
+                    android:textColor="@color/oc_text"
+                    android:fontFamily="@font/oc_bricolage_extrabold" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal"
+                    android:baselineAligned="false">
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_columnWeight="1"
+                        android:layout_height="match_parent"
                         android:layout_marginEnd="4dp"
                         app:cardBackgroundColor="@color/oc_surface"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
                         app:strokeColor="@color/oc_outline"
-                        app:strokeWidth="1dp">
-
+                        app:strokeWidth="1dp"
+                        android:layout_weight="1">
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            android:padding="12dp">
-
+                            android:padding="13dp">
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/oc_dm_medium"
-                                android:text="Pembelian Ulang (RPR)"
+                                android:fontFamily="@font/oc_dm_bold"
+                                android:text="Pembelian ulang (RPR)"
                                 android:textColor="@color/oc_subtle"
                                 android:textSize="12sp" />
-
                             <TextView
                                 android:id="@+id/tvKpiRepeatPurchase"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
                                 android:fontFamily="@font/oc_dm_extrabold"
-                                android:textColor="@color/oc_text"
+                                android:textColor="@color/oc_primary"
                                 android:textSize="22sp"
                                 android:textStyle="bold"
                                 tools:text="33,3%" />
-
                             <TextView
                                 android:id="@+id/tvKpiRepeatPurchaseDetail"
                                 android:layout_width="wrap_content"
@@ -446,47 +440,42 @@
                                 android:layout_marginTop="2dp"
                                 android:fontFamily="@font/oc_dm_medium"
                                 android:textColor="@color/oc_subtle"
-                                android:textSize="11sp"
+                                android:textSize="12sp"
                                 tools:text="1 dari 3 pelanggan aktif" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
-
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_columnWeight="1"
+                        android:layout_height="match_parent"
                         android:layout_marginStart="4dp"
                         app:cardBackgroundColor="@color/oc_surface"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
                         app:strokeColor="@color/oc_outline"
-                        app:strokeWidth="1dp">
-
+                        app:strokeWidth="1dp"
+                        android:layout_weight="1">
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            android:padding="12dp">
-
+                            android:padding="13dp">
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/oc_dm_medium"
-                                android:text="Pelanggan Kembali (RCR)"
+                                android:fontFamily="@font/oc_dm_bold"
+                                android:text="Pelanggan kembali (RCR)"
                                 android:textColor="@color/oc_subtle"
                                 android:textSize="12sp" />
-
                             <TextView
                                 android:id="@+id/tvKpiReturning"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
                                 android:fontFamily="@font/oc_dm_extrabold"
-                                android:textColor="@color/oc_text"
+                                android:textColor="@color/oc_primary"
                                 android:textSize="22sp"
                                 android:textStyle="bold"
                                 tools:text="66,7%" />
-
                             <TextView
                                 android:id="@+id/tvKpiReturningDetail"
                                 android:layout_width="wrap_content"
@@ -494,12 +483,11 @@
                                 android:layout_marginTop="2dp"
                                 android:fontFamily="@font/oc_dm_medium"
                                 android:textColor="@color/oc_subtle"
-                                android:textSize="11sp"
+                                android:textSize="12sp"
                                 tools:text="2 dari 3 pelanggan aktif" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
-                </GridLayout>
-
+                </LinearLayout>
                 <!-- WhatsApp Readiness Panel -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
@@ -510,29 +498,25 @@
                     app:cardElevation="0dp"
                     app:strokeColor="@color/oc_outline"
                     app:strokeWidth="1dp">
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:padding="14dp">
-
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="center_vertical"
                             android:orientation="horizontal">
-
                             <TextView
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:fontFamily="@font/oc_dm_bold"
-                                android:text="Kesiapan WhatsApp CRM"
+                                android:text="Kesiapan WhatsApp"
                                 android:textColor="@color/oc_text"
-                                android:textSize="14sp"
+                                android:textSize="15sp"
                                 android:textStyle="bold" />
-
                             <TextView
                                 android:id="@+id/tvReachabilityPercentage"
                                 android:layout_width="wrap_content"
@@ -543,7 +527,6 @@
                                 android:textStyle="bold"
                                 tools:text="76.2%" />
                         </LinearLayout>
-
                         <com.google.android.material.progressindicator.LinearProgressIndicator
                             android:id="@+id/progressReachability"
                             android:layout_width="match_parent"
@@ -553,7 +536,6 @@
                             app:trackColor="@color/oc_primary_container"
                             app:trackCornerRadius="4dp"
                             tools:progress="76" />
-
                         <TextView
                             android:id="@+id/tvReachabilityDetail"
                             android:layout_width="wrap_content"
@@ -565,7 +547,6 @@
                             tools:text="215 dari 347 pelanggan sudah punya nomor WhatsApp (siap follow-up otomatis)." />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
-
                 <!-- Revenue Trend Chart Card -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
@@ -576,43 +557,37 @@
                     app:cardElevation="0dp"
                     app:strokeColor="@color/oc_outline"
                     app:strokeWidth="1dp">
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="14dp">
-
+                        android:padding="16dp">
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/oc_dm_bold"
-                            android:text="Tren Pendapatan"
+                            android:fontFamily="@font/oc_bricolage_extrabold"
+                            android:text="Tren pendapatan"
                             android:textColor="@color/oc_text"
-                            android:textSize="14sp"
+                            android:textSize="18sp"
                             android:textStyle="bold" />
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:fontFamily="@font/oc_dm_medium"
-                            android:text="Perbandingan Pendapatan BPJS vs Non-BPJS"
+                            android:text="Perbandingan pendapatan BPJS dan non-BPJS"
                             android:textColor="@color/oc_subtle"
                             android:textSize="12sp" />
-
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:gravity="center_vertical"
                             android:orientation="horizontal">
-
                             <View
                                 android:layout_width="10dp"
                                 android:layout_height="10dp"
                                 android:background="@color/oc_primary" />
-
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -622,12 +597,10 @@
                                 android:text="BPJS"
                                 android:textColor="@color/oc_subtle"
                                 android:textSize="12sp" />
-
                             <View
                                 android:layout_width="10dp"
                                 android:layout_height="10dp"
                                 android:background="@color/oc_subtle" />
-
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -637,7 +610,6 @@
                                 android:textColor="@color/oc_subtle"
                                 android:textSize="12sp" />
                         </LinearLayout>
-
                         <com.github.mikephil.charting.charts.LineChart
                             android:id="@+id/chartRevenue"
                             android:layout_width="match_parent"
@@ -645,7 +617,6 @@
                             android:layout_marginTop="10dp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
-
                 <!-- CRM Follow-Up Status (Pie Chart) Card -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
@@ -656,37 +627,32 @@
                     app:cardElevation="0dp"
                     app:strokeColor="@color/oc_outline"
                     app:strokeWidth="1dp">
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="14dp">
-
+                        android:padding="16dp">
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/oc_dm_bold"
-                            android:text="Status Follow-Up CRM"
+                            android:fontFamily="@font/oc_bricolage_extrabold"
+                            android:text="Status tindak lanjut"
                             android:textColor="@color/oc_text"
-                            android:textSize="14sp"
+                            android:textSize="18sp"
                             android:textStyle="bold" />
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:fontFamily="@font/oc_dm_medium"
-                            android:text="Distribusi pesan evaluasi H+3 &amp; reminder tahunan H+330"
+                            android:text="Evaluasi H+3 dan pengingat tahunan H+330"
                             android:textColor="@color/oc_subtle"
                             android:textSize="12sp" />
-
                         <com.github.mikephil.charting.charts.PieChart
                             android:id="@+id/chartFollowUp"
                             android:layout_width="match_parent"
-                            android:layout_height="200dp"
+                            android:layout_height="240dp"
                             android:layout_marginTop="8dp" />
-
                         <LinearLayout
                             android:id="@+id/layoutFollowUpLegend"
                             android:layout_width="match_parent"
@@ -695,7 +661,6 @@
                             android:orientation="vertical" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
-
                 <!-- Customer Growth (Bar Chart) Card -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
@@ -706,31 +671,27 @@
                     app:cardElevation="0dp"
                     app:strokeColor="@color/oc_outline"
                     app:strokeWidth="1dp">
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="14dp">
-
+                        android:padding="16dp">
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/oc_dm_bold"
-                            android:text="Pertumbuhan Pelanggan Baru"
+                            android:fontFamily="@font/oc_bricolage_extrabold"
+                            android:text="Pelanggan baru"
                             android:textColor="@color/oc_text"
-                            android:textSize="14sp"
+                            android:textSize="18sp"
                             android:textStyle="bold" />
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:fontFamily="@font/oc_dm_medium"
-                            android:text="Jumlah pendaftaran pelanggan dalam periode"
+                            android:text="Jumlah pendaftaran selama periode analisis"
                             android:textColor="@color/oc_subtle"
                             android:textSize="12sp" />
-
                         <com.github.mikephil.charting.charts.BarChart
                             android:id="@+id/chartCustomerGrowth"
                             android:layout_width="match_parent"
@@ -738,7 +699,6 @@
                             android:layout_marginTop="10dp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
-
                 <!-- Optical Insights Card (Lens & Refraction) -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
@@ -749,53 +709,46 @@
                     app:cardElevation="0dp"
                     app:strokeColor="@color/oc_outline"
                     app:strokeWidth="1dp">
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="14dp">
-
+                        android:padding="16dp">
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/oc_dm_bold"
-                            android:text="Wawasan Optik &amp; Resep"
+                            android:fontFamily="@font/oc_bricolage_extrabold"
+                            android:text="Lensa dan resep"
                             android:textColor="@color/oc_text"
-                            android:textSize="14sp"
+                            android:textSize="18sp"
                             android:textStyle="bold" />
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:fontFamily="@font/oc_dm_bold"
-                            android:text="Jenis Lensa Terlaris"
+                            android:text="Jenis lensa terlaris"
                             android:textColor="@color/oc_subtle"
                             android:textSize="12sp" />
-
                         <LinearLayout
                             android:id="@+id/layoutLensInsights"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:orientation="vertical" />
-
                         <View
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_marginTop="12dp"
                             android:layout_marginBottom="10dp"
                             android:background="@color/oc_outline" />
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/oc_dm_bold"
-                            android:text="Distribusi Kelainan Refraksi (Ukuran Mata)"
+                            android:text="Distribusi kelainan refraksi"
                             android:textColor="@color/oc_subtle"
                             android:textSize="12sp" />
-
                         <LinearLayout
                             android:id="@+id/layoutRefractionInsights"
                             android:layout_width="match_parent"
@@ -804,7 +757,6 @@
                             android:orientation="vertical" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
-
                 <!-- Search Customer by Date & Export Card -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
@@ -816,38 +768,33 @@
                     app:cardElevation="0dp"
                     app:strokeColor="@color/oc_outline"
                     app:strokeWidth="1dp">
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="14dp">
-
+                        android:padding="16dp">
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/oc_dm_bold"
-                            android:text="Cari Pelanggan per Tanggal"
+                            android:fontFamily="@font/oc_bricolage_extrabold"
+                            android:text="Cari pelanggan per tanggal"
                             android:textColor="@color/oc_text"
-                            android:textSize="14sp"
+                            android:textSize="18sp"
                             android:textStyle="bold" />
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:fontFamily="@font/oc_dm_medium"
-                            android:text="Temukan transaksi pada tanggal tertentu &amp; ekspor laporan"
+                            android:text="Pilih tanggal transaksi untuk mencari pelanggan dan mengekspor laporan."
                             android:textColor="@color/oc_subtle"
                             android:textSize="12sp" />
-
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:gravity="center_vertical"
                             android:orientation="horizontal">
-
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/btnSearchDateSelector"
                                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
@@ -855,32 +802,41 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginEnd="6dp"
                                 android:layout_weight="1"
-                                android:fontFamily="@font/oc_dm_medium"
+                                android:fontFamily="@font/oc_dm_bold"
                                 android:text="Pilih Tanggal"
                                 android:textColor="@color/oc_text"
-                                android:textSize="12sp"
-                                app:strokeColor="@color/oc_outline"
+                                android:textSize="13sp"
+                                app:strokeColor="@color/oc_field_border"
                                 app:icon="@drawable/ic_calendar_today_24"
                                 app:iconSize="16dp"
-                                app:iconTint="@color/oc_primary" />
-
+                                app:iconTint="@color/oc_primary"
+                                android:textAllCaps="false"
+                                android:letterSpacing="0"
+                                android:minHeight="48dp"
+                                app:cornerRadius="12dp"
+                                android:paddingHorizontal="8dp"
+                                android:singleLine="false" />
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/btnDoSearch"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/oc_dm_bold"
                                 android:text="Cari"
-                                android:textSize="12sp"
-                                app:backgroundTint="@color/oc_primary" />
+                                android:textSize="13sp"
+                                app:backgroundTint="@color/oc_primary"
+                                android:textAllCaps="false"
+                                android:letterSpacing="0"
+                                android:minHeight="48dp"
+                                app:cornerRadius="12dp"
+                                android:paddingHorizontal="8dp"
+                                android:singleLine="false" />
                         </LinearLayout>
-
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:gravity="center_vertical"
                             android:orientation="horizontal">
-
                             <TextView
                                 android:id="@+id/tvSearchResultSummary"
                                 android:layout_width="0dp"
@@ -888,23 +844,20 @@
                                 android:layout_weight="1"
                                 android:fontFamily="@font/oc_dm_medium"
                                 android:textColor="@color/oc_subtle"
-                                android:textSize="12sp"
+                                android:textSize="13sp"
                                 tools:text="Hasil: 5 pelanggan ditemukan" />
-
                             <ProgressBar
                                 android:id="@+id/progressSearchLoading"
                                 android:layout_width="20dp"
                                 android:layout_height="20dp"
                                 android:visibility="gone" />
                         </LinearLayout>
-
                         <androidx.recyclerview.widget.RecyclerView
                             android:id="@+id/rvSearchCustomers"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:nestedScrollingEnabled="false" />
-
                         <LinearLayout
                             android:id="@+id/layoutEmptySearch"
                             android:layout_width="match_parent"
@@ -914,23 +867,20 @@
                             android:gravity="center"
                             android:orientation="vertical"
                             android:visibility="gone">
-
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/oc_dm_medium"
-                                android:text="Tidak ada transaksi pada tanggal ini"
+                                android:text="Tidak ada transaksi pada tanggal yang dipilih."
                                 android:textColor="@color/oc_subtle"
                                 android:textSize="12sp" />
                         </LinearLayout>
-
                         <LinearLayout
                             android:id="@+id/layoutExportActions"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:orientation="horizontal">
-
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/btnExportCsv"
                                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
@@ -941,12 +891,17 @@
                                 android:fontFamily="@font/oc_dm_bold"
                                 android:text="Ekspor CSV"
                                 android:textColor="@color/oc_primary"
-                                android:textSize="12sp"
+                                android:textSize="13sp"
                                 app:strokeColor="@color/oc_primary"
                                 app:icon="@drawable/ic_file_download_24"
                                 app:iconSize="16dp"
-                                app:iconTint="@color/oc_primary" />
-
+                                app:iconTint="@color/oc_primary"
+                                android:textAllCaps="false"
+                                android:letterSpacing="0"
+                                android:minHeight="48dp"
+                                app:cornerRadius="12dp"
+                                android:paddingHorizontal="8dp"
+                                android:singleLine="false" />
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/btnExportPdf"
                                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
@@ -957,20 +912,23 @@
                                 android:fontFamily="@font/oc_dm_bold"
                                 android:text="Ekspor PDF"
                                 android:textColor="@color/oc_primary"
-                                android:textSize="12sp"
+                                android:textSize="13sp"
                                 app:strokeColor="@color/oc_primary"
                                 app:icon="@drawable/ic_file_download_24"
                                 app:iconSize="16dp"
-                                app:iconTint="@color/oc_primary" />
+                                app:iconTint="@color/oc_primary"
+                                android:textAllCaps="false"
+                                android:letterSpacing="0"
+                                android:minHeight="48dp"
+                                app:cornerRadius="12dp"
+                                android:paddingHorizontal="8dp"
+                                android:singleLine="false" />
                         </LinearLayout>
-
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
-
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
-
     <!-- Full Loading Overlay -->
     <FrameLayout
         android:id="@+id/layoutLoading"
@@ -980,11 +938,9 @@
         android:clickable="true"
         android:focusable="true"
         android:visibility="gone">
-
         <ProgressBar
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center" />
     </FrameLayout>
-
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -110,6 +110,11 @@ class HomeFragment : Fragment() {
 
         customerAdapter.submitList(filtered)
         binding.tvCustomerCount.text = "${filtered.size} Pelanggan Terdaftar"
+        binding.tvEmpty.text = when {
+            query.isNotEmpty() -> "Tidak ada pelanggan yang cocok dengan pencarian."
+            filterNoPhone -> "Tidak ada nomor yang perlu dilengkapi."
+            else -> "Belum ada pelanggan. Ketuk + Tambah untuk mendaftarkan pelanggan."
+        }
         binding.tvEmpty.isVisible = filtered.isEmpty()
         binding.rvCustomers.isVisible = filtered.isNotEmpty()
     }

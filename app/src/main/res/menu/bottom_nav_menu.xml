@@ -2,21 +2,21 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/homeFragment"
-        android:icon="@android:drawable/ic_menu_my_calendar"
+        android:icon="@drawable/oc_people"
         android:title="Pelanggan" />
 
     <item
         android:id="@+id/conversationListFragment"
-        android:icon="@android:drawable/ic_menu_send"
+        android:icon="@drawable/oc_messages"
         android:title="Pesan" />
 
     <item
         android:id="@+id/dashboardFragment"
-        android:icon="@drawable/ic_dashboard_24"
+        android:icon="@drawable/oc_stats"
         android:title="Dasbor" />
 
     <item
         android:id="@+id/profileFragment"
-        android:icon="@android:drawable/ic_menu_manage"
+        android:icon="@drawable/oc_profile"
         android:title="Profil" />
 </menu>

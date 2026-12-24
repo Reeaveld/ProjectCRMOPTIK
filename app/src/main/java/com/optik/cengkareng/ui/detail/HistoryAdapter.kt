@@ -5,6 +5,7 @@ import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.graphics.ColorUtils
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -42,13 +43,10 @@ class HistoryAdapter : ListAdapter<TransactionItem, HistoryAdapter.HistoryViewHo
             tvStatus.text = transaction.statusLabel
 
             // Menerapkan Server-Driven UI Color pada Badge Status
-            try {
-                val color = Color.parseColor(transaction.statusColor)
-                tvStatus.setTextColor(color)
-                tvStatus.backgroundTintList = ColorStateList.valueOf(color).withAlpha(51)
-            } catch (e: Exception) {
-                // Abaikan jika hex color dari server invalid (tetap gunakan default XML)
-            }
+            val color = runCatching { Color.parseColor(transaction.statusColor) }
+                .getOrDefault(Color.rgb(18, 59, 193))
+            tvStatus.setTextColor(ColorUtils.blendARGB(color, Color.BLACK, 0.50f))
+            tvStatus.backgroundTintList = ColorStateList.valueOf(color).withAlpha(36)
 
             // Logika Ekstraksi Resep untuk tvResepRingkas
             if (transaction.prescriptions.isNotEmpty()) {
@@ -56,9 +54,9 @@ class HistoryAdapter : ListAdapter<TransactionItem, HistoryAdapter.HistoryViewHo
                     val rightEye = transaction.prescriptions.find { it.sideCode == "OD" }
                     val leftEye = transaction.prescriptions.find { it.sideCode == "OS" }
 
-                    if (rightEye != null) append("R: ${rightEye.sph} ")
+                    if (rightEye != null) append("OD: ${rightEye.sph} ")
                     if (rightEye != null && leftEye != null) append("| ")
-                    if (leftEye != null) append("L: ${leftEye.sph}")
+                    if (leftEye != null) append("OS: ${leftEye.sph}")
 
                     val lensType = rightEye?.lensType ?: leftEye?.lensType
                     if (!lensType.isNullOrEmpty()) {
@@ -68,7 +66,7 @@ class HistoryAdapter : ListAdapter<TransactionItem, HistoryAdapter.HistoryViewHo
                 tvResepRingkas.text = resepText.trim()
                 tvResepRingkas.visibility = View.VISIBLE
             } else {
-                tvResepRingkas.text = "Penjualan Frame / Tanpa Resep"
+                tvResepRingkas.text = "Penjualan bingkai / tanpa resep"
             }
         }
     }

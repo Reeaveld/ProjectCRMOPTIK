@@ -44,21 +44,21 @@ class DashboardCustomerAdapter(
             // Profile status badge
             if (item.isProfileComplete) {
                 binding.tvProfileStatus.text = "Lengkap"
-                binding.tvProfileStatus.setBackgroundResource(R.drawable.bg_badge_green)
-                binding.tvProfileStatus.setTextColor(ContextCompat.getColor(binding.root.context, R.color.accent_green))
+                binding.tvProfileStatus.setBackgroundResource(R.drawable.oc_tint)
+                binding.tvProfileStatus.setTextColor(ContextCompat.getColor(binding.root.context, R.color.oc_primary))
             } else {
-                binding.tvProfileStatus.text = "Belum Lengkap"
-                binding.tvProfileStatus.setBackgroundResource(R.drawable.bg_badge_amber)
-                binding.tvProfileStatus.setTextColor(ContextCompat.getColor(binding.root.context, R.color.accent_amber))
+                binding.tvProfileStatus.text = "Belum lengkap"
+                binding.tvProfileStatus.setBackgroundResource(R.drawable.bg_badge_warning)
+                binding.tvProfileStatus.setTextColor(ContextCompat.getColor(binding.root.context, R.color.oc_warning_text))
             }
 
             // Phone
-            binding.tvPhone.text = if (!item.noHp.isNullOrBlank()) "📱 ${item.noHp}" else "⚠ Tanpa Nomor WhatsApp"
+            binding.tvPhone.text = if (!item.noHp.isNullOrBlank()) "WhatsApp • ${item.noHp}" else "Nomor WhatsApp belum tersedia"
 
             // Transactions info
             if (item.transactions.isNotEmpty()) {
                 val latestTrx = item.transactions.first()
-                binding.tvInvoice.text = "Inv: ${latestTrx.invoiceNumber} (${latestTrx.transactionDate})"
+                binding.tvInvoice.text = "Faktur ${latestTrx.invoiceNumber} (${latestTrx.transactionDate})"
                 binding.tvAmount.text = rupiahFormat.format(latestTrx.amount)
 
                 val od = latestTrx.prescriptions.firstOrNull { it.eyeSide.equals("OD", ignoreCase = true) }

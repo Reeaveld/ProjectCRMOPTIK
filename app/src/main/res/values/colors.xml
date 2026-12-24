@@ -57,4 +57,7 @@
     <!-- Chart Series Colors -->
     <color name="chart_bpjs">#123BC1</color>
     <color name="chart_non_bpjs">#526583</color>
+    <color name="oc_field_border">#8194B1</color>
+    <color name="oc_chart_pending">#5687EA</color>
+    <color name="oc_chart_blocked">#D88B16</color>
 </resources>

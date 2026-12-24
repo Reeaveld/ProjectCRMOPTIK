@@ -1,25 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/oc_background">
-
     <!-- Header / Toolbar -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
+        android:layout_height="wrap_content"
         android:background="@color/oc_surface"
-        android:elevation="2dp"
+        android:elevation="0dp"
         app:navigationIcon="@drawable/ic_arrow_back_24"
-        app:title="Chat Pelanggan"
         app:titleTextColor="@color/oc_text"
-        app:subtitle="WhatsApp Official"
-        app:subtitleTextColor="@color/oc_subtle" />
-
+        app:subtitleTextColor="@color/oc_subtle"
+        app:titleTextAppearance="@style/OcToolbarTitle"
+        app:navigationContentDescription="Kembali"
+        android:minHeight="64dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingEnd="12dp"
+            android:paddingVertical="6dp">
+            <TextView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:id="@+id/chatAvatar"
+                android:background="@drawable/bg_circle_avatar"
+                android:textSize="15sp"
+                android:gravity="center"
+                android:fontFamily="@font/oc_dm_extrabold" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/chatName"
+                    android:fontFamily="@font/oc_dm_bold"
+                    android:textSize="16sp"
+                    android:textColor="@color/oc_text"
+                    android:maxLines="2"
+                    android:ellipsize="end" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/chatPhone"
+                    android:fontFamily="@font/oc_dm_medium"
+                    android:textSize="13sp"
+                    android:textColor="@color/oc_subtle" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.appcompat.widget.Toolbar>
     <ProgressBar
         android:id="@+id/progressBar"
         android:layout_width="wrap_content"
@@ -27,7 +67,6 @@
         android:layout_gravity="center"
         android:layout_marginTop="32dp"
         android:visibility="gone" />
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvMessages"
         android:layout_width="match_parent"
@@ -36,7 +75,6 @@
         android:clipToPadding="false"
         android:padding="12dp"
         tools:listitem="@layout/item_chat_bubble_incoming" />
-
     <!-- Bottom Chat Input Bar -->
     <LinearLayout
         android:layout_width="match_parent"
@@ -46,19 +84,12 @@
         android:padding="8dp"
         android:background="@color/oc_surface"
         android:elevation="4dp">
-
         <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            style="@style/OcField"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="Ketik balasan..."
-            app:boxStrokeColor="@color/oc_primary"
-            app:boxCornerRadiusTopStart="20dp"
-            app:boxCornerRadiusTopEnd="20dp"
-            app:boxCornerRadiusBottomStart="20dp"
-            app:boxCornerRadiusBottomEnd="20dp">
-
+            app:hintEnabled="false">
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etMessage"
                 android:layout_width="match_parent"
@@ -67,19 +98,21 @@
                 android:inputType="textMultiLine"
                 android:maxLines="4"
                 android:paddingVertical="10dp"
-                android:textSize="14sp" />
+                android:textSize="14sp"
+                android:textColor="@color/oc_text"
+                android:minHeight="50dp"
+                android:hint="Tulis balasan"
+                android:gravity="center_vertical" />
         </com.google.android.material.textfield.TextInputLayout>
-
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/btnSend"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:src="@android:drawable/ic_menu_send"
+            android:src="@drawable/oc_send"
             app:fabCustomSize="48dp"
             app:backgroundTint="@color/oc_primary"
-            app:tint="@color/white"
+            app:tint="@color/oc_surface"
             android:contentDescription="Kirim Pesan" />
     </LinearLayout>
-
 </LinearLayout>

@@ -189,7 +189,7 @@ class DashboardFragment : Fragment() {
                                 customerAdapter.submitList(currentSearchCustomers)
 
                                 val total = state.data.total
-                                binding.tvSearchResultSummary.text = "Hasil: $total transaksi pelanggan ditemukan"
+                                binding.tvSearchResultSummary.text = "$total transaksi ditemukan"
 
                                 if (total == 0) {
                                     binding.layoutEmptySearch.visibility = View.VISIBLE
@@ -223,15 +223,15 @@ class DashboardFragment : Fragment() {
             // KPI 2: Transaksi
             binding.tvKpiTransactions.text = kpi.transactionsCount.toString()
             val trxDiff = kpi.transactionsCount - kpi.transactionsCountPrev
-            binding.tvKpiTransactionsDiff.text = if (trxDiff >= 0) "+$trxDiff vs periode lalu" else "$trxDiff vs periode lalu"
+            binding.tvKpiTransactionsDiff.text = if (trxDiff >= 0) "+$trxDiff dari periode lalu" else "$trxDiff dari periode lalu"
 
             // KPI 3: Revenue
             binding.tvKpiRevenue.text = rupiahFormat.format(kpi.revenue)
             val revDiff = if (kpi.revenuePrev > 0) {
                 val pct = ((kpi.revenue - kpi.revenuePrev) / kpi.revenuePrev) * 100
-                String.format(Locale.US, "%+.1f%% vs lalu", pct)
+                String.format(Locale.US, "%+.1f%% dari periode lalu", pct)
             } else {
-                "+100% vs lalu"
+                "Belum ada pembanding"
             }
             binding.tvKpiRevenueDiff.text = revDiff
 
@@ -359,6 +359,13 @@ class DashboardFragment : Fragment() {
         chart.invalidate()
     }
 
+    private fun followUpLabel(status: String, label: String): String = when (status) {
+        "sent" -> "Masuk antrean"
+        "pending" -> "Menunggu"
+        "blocked_incomplete_profile" -> "Profil belum lengkap"
+        else -> label
+    }
+
     private fun renderFollowUpDonutChart(data: DashboardStatsResponse) {
         val chart = binding.chartFollowUp
         val dist = data.followupDistribution
@@ -370,11 +377,11 @@ class DashboardFragment : Fragment() {
 
         for (item in dist) {
             if (item.count > 0) {
-                entries.add(PieEntry(item.count.toFloat(), item.label))
+                entries.add(PieEntry(item.count.toFloat(), followUpLabel(item.status, item.label)))
                 val color = when (item.status) {
-                    "sent" -> ContextCompat.getColor(requireContext(), R.color.accent_green)
-                    "pending" -> ContextCompat.getColor(requireContext(), R.color.accent_amber)
-                    "blocked_incomplete_profile" -> ContextCompat.getColor(requireContext(), R.color.text_muted)
+                    "sent" -> ContextCompat.getColor(requireContext(), R.color.oc_primary)
+                    "pending" -> ContextCompat.getColor(requireContext(), R.color.oc_chart_pending)
+                    "blocked_incomplete_profile" -> ContextCompat.getColor(requireContext(), R.color.oc_chart_blocked)
                     else -> ContextCompat.getColor(requireContext(), R.color.accent_red)
                 }
                 colors.add(color)
@@ -408,9 +415,10 @@ class DashboardFragment : Fragment() {
         chart.setHoleColor(Color.TRANSPARENT)
         chart.holeRadius = 60f
         chart.transparentCircleRadius = 65f
+        chart.setEntryLabelColor(Color.WHITE)
         chart.setDrawCenterText(true)
         chart.centerText = "Total\n$totalFollowUps"
-        chart.setCenterTextSize(14f)
+        chart.setCenterTextSize(16f)
         chart.setCenterTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary))
 
         chart.animateY(800)
@@ -424,10 +432,10 @@ class DashboardFragment : Fragment() {
         container.removeAllViews()
 
         for (item in dist) {
-            val view = LayoutInflater.from(requireContext()).inflate(R.layout.item_dashboard_customer, container, false)
             val row = LinearLayout(requireContext()).apply {
                 orientation = LinearLayout.HORIZONTAL
-                setPadding(0, 6, 0, 6)
+                val space = (resources.displayMetrics.density * 5).toInt()
+                setPadding(0, space, 0, space)
             }
 
             val colorBox = View(requireContext()).apply {
@@ -436,17 +444,17 @@ class DashboardFragment : Fragment() {
                     setMargins(0, (resources.displayMetrics.density * 4).toInt(), (resources.displayMetrics.density * 8).toInt(), 0)
                 }
                 val c = when (item.status) {
-                    "sent" -> ContextCompat.getColor(requireContext(), R.color.accent_green)
-                    "pending" -> ContextCompat.getColor(requireContext(), R.color.accent_amber)
-                    "blocked_incomplete_profile" -> ContextCompat.getColor(requireContext(), R.color.text_muted)
+                    "sent" -> ContextCompat.getColor(requireContext(), R.color.oc_primary)
+                    "pending" -> ContextCompat.getColor(requireContext(), R.color.oc_chart_pending)
+                    "blocked_incomplete_profile" -> ContextCompat.getColor(requireContext(), R.color.oc_chart_blocked)
                     else -> ContextCompat.getColor(requireContext(), R.color.accent_red)
                 }
                 setBackgroundColor(c)
             }
 
             val label = TextView(requireContext()).apply {
-                text = item.label
-                textSize = 12f
+                text = followUpLabel(item.status, item.label)
+                textSize = 13f
                 setTextColor(ContextCompat.getColor(requireContext(), R.color.text_secondary))
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             }
@@ -454,7 +462,7 @@ class DashboardFragment : Fragment() {
             val pct = if (total > 0) String.format(Locale.US, " (%.1f%%)", (item.count.toDouble() / total) * 100) else ""
             val count = TextView(requireContext()).apply {
                 text = "${item.count} pesan$pct"
-                textSize = 12f
+                textSize = 13f
                 setTypeface(null, android.graphics.Typeface.BOLD)
                 setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary))
             }
@@ -538,7 +546,7 @@ class DashboardFragment : Fragment() {
         if (data.lensDistribution.isEmpty()) {
             val tvEmpty = TextView(requireContext()).apply {
                 text = "Belum ada data lensa pada periode ini"
-                textSize = 12f
+                textSize = 13f
                 setTextColor(ContextCompat.getColor(requireContext(), R.color.text_muted))
             }
             lensContainer.addView(tvEmpty)
@@ -566,14 +574,14 @@ class DashboardFragment : Fragment() {
 
         val tvLabel = TextView(requireContext()).apply {
             text = label
-            textSize = 12f
+            textSize = 13f
             setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary))
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         }
 
         val tvValue = TextView(requireContext()).apply {
             text = "$count (${percentage}%)"
-            textSize = 12f
+            textSize = 13f
             setTypeface(null, android.graphics.Typeface.BOLD)
             setTextColor(ContextCompat.getColor(requireContext(), R.color.text_secondary))
         }
