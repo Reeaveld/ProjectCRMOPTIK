@@ -8,9 +8,9 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.optik.cengkareng.core.utils.AvatarHelper
 import com.optik.cengkareng.data.local.entity.CustomerEntity
 import com.optik.cengkareng.databinding.ItemCustomerBinding
-import kotlin.math.abs
 
 class CustomerAdapter(
     private val onCustomerClick: (CustomerEntity) -> Unit
@@ -34,31 +34,32 @@ class CustomerAdapter(
         fun bind(customer: CustomerEntity) {
             binding.tvNama.text = customer.nama
 
-            // No HP display logic
+            // Phone display
             val hasPhone = !customer.noHp.isNullOrBlank() && !customer.noHp.startsWith("BPJS-")
             binding.tvNomorHp.text = if (hasPhone) customer.noHp else "Belum ada No. HP"
 
             binding.tvJenisLensa.text = if (customer.jenisLensa.isNotEmpty()) customer.jenisLensa else "General"
 
-            // Avatar Logic
-            val initial = customer.nama.firstOrNull()?.toString()?.uppercase() ?: "?"
-            binding.tvAvatar.text = initial
-            val color = generateColorFromName(customer.nama)
-            binding.tvAvatar.backgroundTintList = ColorStateList.valueOf(color)
+            // Avatar Logic via AvatarHelper
+            val initials = AvatarHelper.getInitials(customer.nama)
+            val palette = AvatarHelper.getPalette(customer.nama)
+            binding.tvAvatar.text = initials
+            binding.tvAvatar.backgroundTintList = ColorStateList.valueOf(palette.bgColor)
+            binding.tvAvatar.setTextColor(palette.fgColor)
 
-            // Status sinkronisasi outbox: ditolak server > menunggu kirim > normal
+            // Status sinkronisasi outbox
             when {
                 customer.syncError != null -> {
-                    binding.tvLastDate.text = "Ditolak: ${customer.syncError.take(30)}"
-                    binding.tvLastDate.setTextColor(Color.parseColor("#DC2626"))
+                    binding.tvLastDate.text = "Ditolak: ${customer.syncError.take(20)}"
+                    binding.tvLastDate.setTextColor(Color.parseColor("#B42318"))
                 }
                 customer.remoteId == null -> {
                     binding.tvLastDate.text = "Menunggu sinkron"
-                    binding.tvLastDate.setTextColor(Color.parseColor("#D97706"))
+                    binding.tvLastDate.setTextColor(Color.parseColor("#804600"))
                 }
                 else -> {
                     binding.tvLastDate.text = "Baru"
-                    binding.tvLastDate.setTextColor(Color.parseColor("#6B7280"))
+                    binding.tvLastDate.setTextColor(Color.parseColor("#526583"))
                 }
             }
 
@@ -66,32 +67,21 @@ class CustomerAdapter(
             val isComplete = customer.isProfileComplete()
             if (!isComplete) {
                 binding.tvIncompleteBadge.visibility = View.VISIBLE
-                binding.cardCustomer.strokeColor = Color.parseColor("#F59E0B") // Amber border
-                binding.cardCustomer.setCardBackgroundColor(Color.parseColor("#FFFBEB")) // Soft yellow bg
+                if (customer.noHp.isNullOrBlank() || customer.noHp.startsWith("BPJS-")) {
+                    binding.tvIncompleteBadge.text = "Lengkapi nomor HP"
+                } else {
+                    binding.tvIncompleteBadge.text = "Periksa nomor HP"
+                }
             } else {
                 binding.tvIncompleteBadge.visibility = View.GONE
-                binding.cardCustomer.strokeColor = Color.parseColor("#E5E7EB")
-                binding.cardCustomer.setCardBackgroundColor(Color.WHITE)
             }
+
+            binding.cardCustomer.strokeColor = Color.parseColor("#DCE5F4")
+            binding.cardCustomer.setCardBackgroundColor(Color.WHITE)
 
             binding.root.setOnClickListener {
                 onCustomerClick(customer)
             }
-        }
-
-        private fun generateColorFromName(name: String): Int {
-            val hash = abs(name.hashCode())
-            val colors = listOf(
-                "#3B82F6", // Blue
-                "#EF4444", // Red
-                "#10B981", // Emerald
-                "#F59E0B", // Amber
-                "#8B5CF6", // Violet
-                "#EC4899", // Rose
-                "#6366F1"  // Indigo
-            )
-            val index = hash % colors.size
-            return Color.parseColor(colors[index])
         }
     }
 

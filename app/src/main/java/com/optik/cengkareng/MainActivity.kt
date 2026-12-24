@@ -123,15 +123,39 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // Sinkronisasi status checked pada BottomNav sesuai posisi layar
+        val headerBar = findViewById<android.view.View>(R.id.appHeaderBar)
+
+        // Sinkronisasi status checked & visibilitas BottomNav dan Header
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
-                R.id.homeFragment -> bottomNav.menu.findItem(R.id.homeFragment)?.isChecked = true
-                R.id.conversationListFragment -> bottomNav.menu.findItem(R.id.conversationListFragment)?.isChecked = true
-                R.id.dashboardFragment -> bottomNav.menu.findItem(R.id.dashboardFragment)?.isChecked = true
-                R.id.profileFragment -> bottomNav.menu.findItem(R.id.profileFragment)?.isChecked = true
-                R.id.inputCustomerFragment, R.id.customerDetailFragment, R.id.inputTransactionFragment, R.id.chatDetailFragment -> {
-                    // Sub-layar di bawah hierarki
+                R.id.homeFragment -> {
+                    bottomNav.menu.findItem(R.id.homeFragment)?.isChecked = true
+                    bottomNav.visibility = android.view.View.VISIBLE
+                    headerBar.visibility = android.view.View.VISIBLE
+                }
+                R.id.conversationListFragment -> {
+                    bottomNav.menu.findItem(R.id.conversationListFragment)?.isChecked = true
+                    bottomNav.visibility = android.view.View.VISIBLE
+                    headerBar.visibility = android.view.View.VISIBLE
+                }
+                R.id.dashboardFragment -> {
+                    bottomNav.menu.findItem(R.id.dashboardFragment)?.isChecked = true
+                    bottomNav.visibility = android.view.View.VISIBLE
+                    headerBar.visibility = android.view.View.VISIBLE
+                }
+                R.id.profileFragment -> {
+                    bottomNav.menu.findItem(R.id.profileFragment)?.isChecked = true
+                    bottomNav.visibility = android.view.View.VISIBLE
+                    headerBar.visibility = android.view.View.VISIBLE
+                }
+                R.id.chatDetailFragment -> {
+                    bottomNav.visibility = android.view.View.GONE
+                    headerBar.visibility = android.view.View.GONE
+                }
+                R.id.inputCustomerFragment, R.id.customerDetailFragment, R.id.inputTransactionFragment -> {
+                    bottomNav.menu.findItem(R.id.homeFragment)?.isChecked = true
+                    bottomNav.visibility = android.view.View.VISIBLE
+                    headerBar.visibility = android.view.View.VISIBLE
                 }
             }
         }

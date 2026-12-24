@@ -4,6 +4,8 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -17,6 +19,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.optik.cengkareng.R
+import com.optik.cengkareng.data.local.entity.CustomerEntity
 import com.optik.cengkareng.databinding.FragmentHomeBinding
 import com.optik.cengkareng.features.customer.presentation.CustomerViewModel
 import com.optik.cengkareng.features.import_bpjs.presentation.BpjsImportActivity
@@ -33,18 +36,16 @@ class HomeFragment : Fragment() {
 
     private val viewModel: CustomerViewModel by viewModels()
     private lateinit var customerAdapter: CustomerAdapter
+    private var fullCustomerList: List<CustomerEntity> = emptyList()
 
-    // Launcher untuk memilih file PDF dari storage HP
     private val pdfPickerLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         if (uri != null) {
             handlePdfSelected(uri)
         }
     }
 
-    // Launcher untuk menerima hasil setelah BpjsImportActivity selesai
     private val importBpjsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
-            // Sinkronisasi data pelanggan dari server agar langsung tampil di list Room
             viewModel.syncCustomers()
         }
     }
@@ -57,19 +58,16 @@ class HomeFragment : Fragment() {
         return binding.root
     }
 
-    private var fullCustomerList: List<com.optik.cengkareng.data.local.entity.CustomerEntity> = emptyList()
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         setupRecyclerView()
-        setupSearch()
+        setupSearchAndFilter()
         setupObserver()
 
-        // Sinkronisasi data saat pertama kali dibuka
         viewModel.syncCustomers()
 
-        binding.fabAdd.setOnClickListener {
+        binding.btnAddCustomer.setOnClickListener {
             findNavController().navigate(R.id.action_home_to_input)
         }
 
@@ -78,29 +76,40 @@ class HomeFragment : Fragment() {
         }
     }
 
-    private fun setupSearch() {
-        binding.etSearch.addTextChangedListener(object : android.text.TextWatcher {
+    private fun setupSearchAndFilter() {
+        binding.etSearch.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                filterCustomers(s?.toString().orEmpty())
+                applyFilters()
             }
-            override fun afterTextChanged(s: android.text.Editable?) {}
+            override fun afterTextChanged(s: Editable?) {}
         })
+
+        binding.chipGroupFilter.setOnCheckedStateChangeListener { _, _ ->
+            applyFilters()
+        }
     }
 
-    private fun filterCustomers(query: String) {
-        val trimmed = query.trim().lowercase()
-        val filtered = if (trimmed.isEmpty()) {
-            fullCustomerList
-        } else {
-            fullCustomerList.filter { customer ->
-                customer.nama.lowercase().contains(trimmed) ||
-                (customer.noHp?.lowercase()?.contains(trimmed) == true)
+    private fun applyFilters() {
+        val query = binding.etSearch.text?.toString().orEmpty().trim().lowercase()
+        val filterNoPhone = binding.chipNoPhone.isChecked
+
+        val filtered = fullCustomerList.filter { customer ->
+            val matchesQuery = query.isEmpty() ||
+                    customer.nama.lowercase().contains(query) ||
+                    (customer.noHp?.lowercase()?.contains(query) == true)
+
+            val matchesPhoneFilter = if (filterNoPhone) {
+                customer.noHp.isNullOrBlank() || customer.noHp.startsWith("BPJS-") || !customer.isProfileComplete()
+            } else {
+                true
             }
+
+            matchesQuery && matchesPhoneFilter
         }
 
         customerAdapter.submitList(filtered)
-        binding.tvCustomerCount.text = "${filtered.size} Pelanggan"
+        binding.tvCustomerCount.text = "${filtered.size} Pelanggan Terdaftar"
         binding.tvEmpty.isVisible = filtered.isEmpty()
         binding.rvCustomers.isVisible = filtered.isNotEmpty()
     }
@@ -126,7 +135,6 @@ class HomeFragment : Fragment() {
     private fun setupRecyclerView() {
         customerAdapter = CustomerAdapter { customer ->
             if (!customer.isProfileComplete()) {
-                // Alur Kelengkapan Data: Tampilkan dialog ajakan melengkapi No. HP
                 MaterialAlertDialogBuilder(requireContext())
                     .setTitle("Profil Belum Lengkap")
                     .setMessage("Nomor HP pelanggan '${customer.nama}' belum terisi/valid. " +
@@ -156,8 +164,7 @@ class HomeFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.customers.collectLatest { daftarPelanggan ->
                 fullCustomerList = daftarPelanggan
-                val currentQuery = binding.etSearch.text?.toString().orEmpty()
-                filterCustomers(currentQuery)
+                applyFilters()
             }
         }
     }

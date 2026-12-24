@@ -3,29 +3,58 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Dashboard & Brand Palette (Plausible Inspired) -->
-    <color name="primary">#1E293B</color>
-    <color name="primary_brand">#4F46E5</color>
-    <color name="bg_dashboard">#F8FAFC</color>
+    <!-- Core OptikCRM Cobalt & Navy Palette -->
+    <color name="oc_primary">#123BC1</color>
+    <color name="oc_brand">#1038BD</color>
+    <color name="oc_primary_container">#EAF1FF</color>
+    <color name="oc_background">#F5F8FE</color>
+    <color name="oc_surface">#FFFFFF</color>
+    <color name="oc_text">#091945</color>
+    <color name="oc_subtle">#526583</color>
+    <color name="oc_outline">#DCE5F4</color>
+
+    <!-- Warning & Error Palette -->
+    <color name="oc_warning_surface">#FFF3CE</color>
+    <color name="oc_warning_text">#804600</color>
+    <color name="oc_error">#B42318</color>
+
+    <!-- 6 Pastel Avatar Palettes -->
+    <color name="oc_avatar_ocean_bg">#D8E9FF</color>
+    <color name="oc_avatar_ocean_fg">#1549A3</color>
+    <color name="oc_avatar_jade_bg">#C4F4E5</color>
+    <color name="oc_avatar_jade_fg">#00614F</color>
+    <color name="oc_avatar_sky_bg">#C8EFFF</color>
+    <color name="oc_avatar_sky_fg">#075878</color>
+    <color name="oc_avatar_berry_bg">#F9DCF6</color>
+    <color name="oc_avatar_berry_fg">#8A236F</color>
+    <color name="oc_avatar_rose_bg">#FFDCE8</color>
+    <color name="oc_avatar_rose_fg">#A11E53</color>
+    <color name="oc_avatar_peach_bg">#FFDFD2</color>
+    <color name="oc_avatar_peach_fg">#963D1A</color>
+
+    <!-- Backward-compatibility Mappings -->
+    <color name="primary">#123BC1</color>
+    <color name="primary_brand">#1038BD</color>
+    <color name="bg_dashboard">#F5F8FE</color>
     <color name="card_bg">#FFFFFF</color>
-    <color name="text_primary">#0F172A</color>
-    <color name="text_secondary">#64748B</color>
-    <color name="text_muted">#94A3B8</color>
-    <color name="border_color">#E2E8F0</color>
+    <color name="text_primary">#091945</color>
+    <color name="text_secondary">#526583</color>
+    <color name="text_muted">#526583</color>
+    <color name="border_color">#DCE5F4</color>
 
     <!-- Status Accents -->
     <color name="accent_green">#10B981</color>
-    <color name="accent_green_light">#ECFDF5</color>
-    <color name="accent_blue">#3B82F6</color>
-    <color name="accent_blue_light">#EFF6FF</color>
-    <color name="accent_amber">#F59E0B</color>
-    <color name="accent_amber_light">#FFFBEB</color>
-    <color name="accent_red">#EF4444</color>
-    <color name="accent_red_light">#FEF2F2</color>
-    <color name="accent_purple">#8B5CF6</color>
-    <color name="accent_purple_light">#F5F3FF</color>
+    <color name="accent_green_light">#EAF1FF</color>
+    <color name="accent_blue">#123BC1</color>
+    <color name="accent_blue_light">#EAF1FF</color>
+    <color name="accent_amber">#FFF3CE</color>
+    <color name="accent_amber_light">#FFF3CE</color>
+    <color name="accent_red">#B42318</color>
+    <color name="accent_red_light">#FFDCE8</color>
+    <color name="accent_purple">#123BC1</color>
+    <color name="accent_purple_light">#EAF1FF</color>
 
     <!-- Chart Series Colors -->
-    <color name="chart_bpjs">#10B981</color>
-    <color name="chart_non_bpjs">#6366F1</color>
+    <color name="chart_bpjs">#123BC1</color>
+    <color name="chart_non_bpjs">#526583</color>
 </resources>

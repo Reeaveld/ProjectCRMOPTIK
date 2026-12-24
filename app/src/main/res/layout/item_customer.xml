@@ -8,12 +8,12 @@
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="16dp"
     android:layout_marginVertical="6dp"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="2dp"
-    app:cardBackgroundColor="@android:color/white"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
+    app:cardBackgroundColor="@color/oc_surface"
     app:strokeWidth="1dp"
-    app:strokeColor="#E5E7EB"
-    app:rippleColor="#E0E0E0">
+    app:strokeColor="@color/oc_outline"
+    app:rippleColor="@color/oc_primary_container">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -22,13 +22,14 @@
 
         <TextView
             android:id="@+id/tvAvatar"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:background="@drawable/bg_circle_avatar"
             android:gravity="center"
+            android:fontFamily="@font/oc_dm_extrabold"
             android:text="A"
-            android:textColor="@android:color/white"
-            android:textSize="20sp"
+            android:textColor="@color/oc_primary"
+            android:textSize="16sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -38,12 +39,15 @@
             android:id="@+id/tvNama"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="14dp"
             android:layout_marginEnd="8dp"
+            android:fontFamily="@font/oc_dm_bold"
             android:text="Nama Pelanggan"
-            android:textColor="#1F2937"
+            android:textColor="@color/oc_text"
             android:textSize="16sp"
             android:textStyle="bold"
+            android:ellipsize="end"
+            android:maxLines="1"
             app:layout_constraintEnd_toStartOf="@+id/tvIncompleteBadge"
             app:layout_constraintStart_toEndOf="@+id/tvAvatar"
             app:layout_constraintTop_toTopOf="parent" />
@@ -53,15 +57,15 @@
             android:id="@+id/tvIncompleteBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="#FEF3C7"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="3dp"
-            android:text="⚠️ Lengkapi HP"
-            android:textColor="#D97706"
-            android:textSize="11sp"
-            android:textStyle="bold"
+            android:background="@drawable/bg_badge_warning"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:fontFamily="@font/oc_dm_bold"
+            android:text="Lengkapi nomor HP"
+            android:textColor="@color/oc_warning_text"
+            android:textSize="12sp"
             android:visibility="gone"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/ivChevron"
             app:layout_constraintTop_toTopOf="@+id/tvNama"
             tools:visibility="visible" />
 
@@ -73,9 +77,10 @@
             android:background="@drawable/bg_badge_lens"
             android:paddingHorizontal="8dp"
             android:paddingVertical="2dp"
+            android:fontFamily="@font/oc_dm_medium"
             android:text="Progressive"
-            android:textColor="#4B5563"
-            android:textSize="11sp"
+            android:textColor="@color/oc_subtle"
+            android:textSize="12sp"
             app:layout_constraintStart_toStartOf="@+id/tvNama"
             app:layout_constraintTop_toBottomOf="@+id/tvNama" />
 
@@ -88,19 +93,13 @@
             app:layout_constraintStart_toStartOf="@+id/tvNama"
             app:layout_constraintTop_toBottomOf="@+id/tvJenisLensa">
 
-            <ImageView
-                android:layout_width="14dp"
-                android:layout_height="14dp"
-                android:src="@android:drawable/stat_sys_phone_call"
-                app:tint="#6B7280" />
-
             <TextView
                 android:id="@+id/tvNomorHp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
+                android:fontFamily="@font/oc_dm_medium"
                 android:text="08123456789"
-                android:textColor="#6B7280"
+                android:textColor="@color/oc_subtle"
                 android:textSize="13sp" />
         </LinearLayout>
 
@@ -108,11 +107,23 @@
             android:id="@+id/tvLastDate"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/oc_dm_medium"
             android:text="Baru"
-            android:textColor="#9CA3AF"
-            android:textSize="11sp"
-            app:layout_constraintEnd_toEndOf="parent"
+            android:textColor="@color/oc_subtle"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toStartOf="@+id/ivChevron"
             app:layout_constraintBottom_toBottomOf="parent" />
+
+        <ImageView
+            android:id="@+id/ivChevron"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="8dp"
+            android:src="@drawable/ic_chevron_right"
+            app:tint="@color/oc_subtle"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

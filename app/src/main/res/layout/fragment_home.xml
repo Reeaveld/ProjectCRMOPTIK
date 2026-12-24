@@ -1,25 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5">
+    android:orientation="vertical"
+    android:background="@color/oc_background">
 
-    <!-- Header / App Bar dengan Tombol Import BPJS -->
+    <!-- Header Bar -->
     <LinearLayout
         android:id="@+id/headerLayout"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:paddingHorizontal="16dp"
         android:paddingVertical="12dp"
-        android:background="@color/white"
-        android:elevation="2dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        android:background="@color/oc_surface"
+        android:elevation="1dp">
 
         <LinearLayout
             android:layout_width="0dp"
@@ -30,91 +28,145 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:fontFamily="@font/oc_bricolage_extrabold"
                 android:text="Daftar Pelanggan"
-                android:textSize="18sp"
+                android:textSize="20sp"
                 android:textStyle="bold"
-                android:textColor="#111827" />
+                android:textColor="@color/oc_text" />
 
             <TextView
                 android:id="@+id/tvCustomerCount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="CRM Optik Cengkareng"
+                android:fontFamily="@font/oc_dm_medium"
+                android:text="0 Pelanggan Terdaftar"
                 android:textSize="12sp"
-                android:textColor="#6B7280" />
+                android:textColor="@color/oc_subtle" />
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnImportBpjs"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:id="@+id/btnAddCustomer"
+            style="@style/Widget.MaterialComponents.Button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Import BPJS"
-            android:textSize="12sp"
-            app:icon="@android:drawable/ic_menu_upload"
-            app:cornerRadius="8dp" />
+            android:text="+ Tambah"
+            android:fontFamily="@font/oc_dm_bold"
+            android:textSize="13sp"
+            app:backgroundTint="@color/oc_primary"
+            app:cornerRadius="10dp" />
     </LinearLayout>
 
     <!-- Single Search Bar untuk Nama & Nomor HP -->
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilSearch"
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="8dp"
-        android:hint="Cari pelanggan (Nama / No. HP)..."
+        android:layout_marginTop="10dp"
+        android:hint="Cari nama atau nomor HP..."
         app:endIconMode="clear_text"
         app:startIconDrawable="@android:drawable/ic_menu_search"
-        app:startIconTint="#6B7280"
-        app:layout_constraintTop_toBottomOf="@id/headerLayout"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:startIconTint="@color/oc_subtle"
+        app:boxStrokeColor="@color/oc_primary"
+        app:boxCornerRadiusTopStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusBottomEnd="12dp">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etSearch"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/oc_dm_medium"
             android:inputType="text"
             android:maxLines="1"
             android:paddingVertical="10dp"
             android:textSize="14sp" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvCustomers"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:clipToPadding="false"
-        android:padding="8dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tilSearch"
-        tools:listitem="@layout/item_customer" />
+    <!-- Filter Chips & Secondary Actions Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="6dp">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupFilter"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipAll"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:fontFamily="@font/oc_dm_bold"
+                android:text="Semua"
+                android:textSize="12sp"
+                app:chipBackgroundColor="@color/oc_primary_container"
+                app:chipStrokeWidth="0dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipNoPhone"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/oc_dm_medium"
+                android:text="Tanpa nomor"
+                android:textSize="12sp"
+                app:chipBackgroundColor="@color/oc_surface"
+                app:chipStrokeColor="@color/oc_outline"
+                app:chipStrokeWidth="1dp" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnImportBpjs"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Impor BPJS"
+            android:fontFamily="@font/oc_dm_medium"
+            android:textSize="12sp"
+            android:textColor="@color/oc_primary"
+            app:strokeColor="@color/oc_primary"
+            app:strokeWidth="1dp"
+            app:cornerRadius="8dp" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="32dp"
+        android:visibility="gone" />
 
     <TextView
         android:id="@+id/tvEmpty"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Belum ada data pelanggan.\nTekan + untuk menambah."
+        android:layout_gravity="center"
+        android:layout_marginTop="64dp"
+        android:fontFamily="@font/oc_dm_medium"
+        android:text="Belum ada data pelanggan.\nTekan + Tambah untuk mendaftarkan."
         android:textAlignment="center"
-        android:textColor="#9E9E9E"
-        android:visibility="gone"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        android:textColor="@color/oc_subtle"
+        android:textSize="14sp"
+        android:visibility="gone" />
 
-    <!-- Tombol Tambah (FAB) -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabAdd"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="24dp"
-        android:src="@android:drawable/ic_input_add"
-        android:contentDescription="Tambah Pelanggan"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvCustomers"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingVertical="4dp"
+        tools:listitem="@layout/item_customer" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

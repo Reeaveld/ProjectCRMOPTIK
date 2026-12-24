@@ -1,8 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.OptikCRM" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- Brand & Material 3 Colors -->
+        <item name="colorPrimary">@color/oc_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/oc_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/oc_primary</item>
+
+        <item name="colorSecondary">@color/oc_subtle</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <item name="android:colorBackground">@color/oc_background</item>
+        <item name="colorSurface">@color/oc_surface</item>
+        <item name="colorOnSurface">@color/oc_text</item>
+
+        <item name="colorOutline">@color/oc_outline</item>
+        <item name="colorError">@color/oc_error</item>
+
+        <!-- Status Bar & Navigation Bar Colors -->
+        <item name="android:statusBarColor">@color/oc_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/oc_surface</item>
     </style>
 
     <style name="Theme.OptikCRM" parent="Base.Theme.OptikCRM" />

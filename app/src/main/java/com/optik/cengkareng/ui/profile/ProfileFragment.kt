@@ -9,6 +9,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.optik.cengkareng.core.utils.AvatarHelper
 import com.optik.cengkareng.databinding.FragmentProfileBinding
 import com.optik.cengkareng.features.auth.presentation.AuthViewModel
 import com.optik.cengkareng.features.auth.presentation.LoginActivity
@@ -39,14 +40,16 @@ class ProfileFragment : Fragment() {
     }
 
     private fun renderUserInfo() {
-        binding.tvUserName.text = authViewModel.getAdminName()
+        val adminName = authViewModel.getAdminName()
+        binding.tvUserName.text = adminName
         binding.tvUserEmail.text = authViewModel.getAdminEmail()
+        binding.tvAvatarProfile.text = AvatarHelper.getInitials(adminName)
     }
 
     private fun setupListeners() {
         binding.btnLogout.setOnClickListener {
             MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Keluar dari Aplikasi")
+                .setTitle("Keluar dari Akun")
                 .setMessage("Apakah Anda yakin ingin keluar dari sesi admin OptikCRM?")
                 .setPositiveButton("Keluar") { _, _ ->
                     authViewModel.logout {

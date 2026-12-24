@@ -1,16 +1,15 @@
 package com.optik.cengkareng.ui.chat
 
 import android.content.res.ColorStateList
-import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.optik.cengkareng.core.utils.AvatarHelper
 import com.optik.cengkareng.data.remote.model.ConversationResponse
 import com.optik.cengkareng.databinding.ItemConversationBinding
-import kotlin.math.abs
 
 class ConversationAdapter(
     private val onConversationClick: (ConversationResponse) -> Unit
@@ -35,9 +34,12 @@ class ConversationAdapter(
             binding.tvLastMessage.text = conversation.lastMessage ?: "Belum ada pesan"
             binding.tvTime.text = conversation.lastMessageAt?.take(16)?.replace("T", " ") ?: ""
 
-            val initial = conversation.customerName.firstOrNull()?.toString()?.uppercase() ?: "P"
-            binding.tvAvatar.text = initial
-            binding.tvAvatar.backgroundTintList = ColorStateList.valueOf(generateColorFromName(conversation.customerName))
+            // Avatar Logic via AvatarHelper
+            val initials = AvatarHelper.getInitials(conversation.customerName)
+            val palette = AvatarHelper.getPalette(conversation.customerName)
+            binding.tvAvatar.text = initials
+            binding.tvAvatar.backgroundTintList = ColorStateList.valueOf(palette.bgColor)
+            binding.tvAvatar.setTextColor(palette.fgColor)
 
             if (conversation.unreadCount > 0) {
                 binding.tvUnreadBadge.text = conversation.unreadCount.toString()
@@ -49,12 +51,6 @@ class ConversationAdapter(
             binding.root.setOnClickListener {
                 onConversationClick(conversation)
             }
-        }
-
-        private fun generateColorFromName(name: String): Int {
-            val hash = abs(name.hashCode())
-            val colors = listOf("#3B82F6", "#EF4444", "#10B981", "#F59E0B", "#8B5CF6", "#EC4899", "#6366F1")
-            return Color.parseColor(colors[hash % colors.size])
         }
     }
 

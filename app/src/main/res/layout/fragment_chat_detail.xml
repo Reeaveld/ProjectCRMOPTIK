@@ -5,19 +5,20 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#ECE5DD">
+    android:background="@color/oc_background">
 
     <!-- Header / Toolbar -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="#075E54"
+        android:background="@color/oc_surface"
+        android:elevation="2dp"
         app:navigationIcon="@drawable/ic_arrow_back_24"
         app:title="Chat Pelanggan"
-        app:titleTextColor="@color/white"
+        app:titleTextColor="@color/oc_text"
         app:subtitle="WhatsApp Official"
-        app:subtitleTextColor="#D1FAE5" />
+        app:subtitleTextColor="@color/oc_subtle" />
 
     <ProgressBar
         android:id="@+id/progressBar"
@@ -43,19 +44,26 @@
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:padding="8dp"
-        android:background="@color/white">
+        android:background="@color/oc_surface"
+        android:elevation="4dp">
 
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="Ketik balasan WhatsApp...">
+            android:hint="Ketik balasan..."
+            app:boxStrokeColor="@color/oc_primary"
+            app:boxCornerRadiusTopStart="20dp"
+            app:boxCornerRadiusTopEnd="20dp"
+            app:boxCornerRadiusBottomStart="20dp"
+            app:boxCornerRadiusBottomEnd="20dp">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etMessage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:fontFamily="@font/oc_dm_medium"
                 android:inputType="textMultiLine"
                 android:maxLines="4"
                 android:paddingVertical="10dp"
@@ -69,7 +77,7 @@
             android:layout_marginStart="8dp"
             android:src="@android:drawable/ic_menu_send"
             app:fabCustomSize="48dp"
-            app:backgroundTint="#075E54"
+            app:backgroundTint="@color/oc_primary"
             app:tint="@color/white"
             android:contentDescription="Kirim Pesan" />
     </LinearLayout>

@@ -6,27 +6,86 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/oc_background"
     tools:context=".MainActivity">
 
-    <!-- Area untuk menukar-nukar Fragment (Home, Customer, dll) -->
+    <!-- Top App Bar / Brand Header -->
+    <LinearLayout
+        android:id="@+id/appHeaderBar"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:background="@color/oc_surface"
+        android:elevation="1dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Logo Symbol & Wordmark -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:contentDescription="OptikCRM Symbol"
+                android:src="@drawable/optikcrm_logo" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/oc_bricolage_extrabold"
+                android:text="OptikCRM"
+                android:textColor="@color/oc_brand"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Branch / Store Name -->
+        <TextView
+            android:id="@+id/tvBranchName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/oc_dm_bold"
+            android:text="Optik RS Cengkareng"
+            android:textColor="@color/oc_subtle"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Fragment Host Area -->
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/nav_host_fragment"
         android:name="androidx.navigation.fragment.NavHostFragment"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:defaultNavHost="true"
-        app:navGraph="@navigation/nav_graph"
         app:layout_constraintBottom_toTopOf="@id/bottom_nav_view"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/appHeaderBar"
+        app:navGraph="@navigation/nav_graph" />
 
-    <!-- Menu Bawah -->
+    <!-- Bottom Navigation Bar -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_nav_view"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="?android:attr/windowBackground"
+        android:layout_height="64dp"
+        android:background="@color/oc_surface"
+        android:elevation="4dp"
+        app:itemIconTint="@color/oc_bottom_nav_color_state"
+        app:itemTextColor="@color/oc_bottom_nav_color_state"
+        app:itemRippleColor="@color/oc_primary_container"
+        app:itemActiveIndicatorStyle="@style/Widget.Material3.BottomNavigationView.ActiveIndicator"
+        app:itemPaddingBottom="4dp"
+        app:itemPaddingTop="8dp"
+        app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
